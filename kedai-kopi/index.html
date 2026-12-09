@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- GANTI: judul tab browser dan deskripsi untuk mesin pencari -->
+<title>Kopi Senja — Kedai Kopi &amp; Ruang Santai</title>
+<meta name="description" content="Kedai kopi dengan biji pilihan dari petani lokal, diseduh manual setiap hari. Lihat menu, jam buka, dan pesan lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     GANTI WARNA: ubah nilai variabel di bawah untuk mengganti
+     warna utama kedai Anda. --espresso = warna gelap utama,
+     --caramel = warna aksen, --cream = latar terang.
+     ============================================================ */
+  :root{
+    --espresso:#2b1a12;
+    --espresso-2:#3d2718;
+    --caramel:#c98a4b;
+    --caramel-soft:#e8b478;
+    --caramel-ink:#935e1f;
+    --cream:#faf5ee;
+    --cream-2:#f3e9dc;
+    --ink:#33241a;
+    --muted:#7d6a5c;
+    --line:#e5d8c8;
+    --radius:18px;
+    --shadow:0 18px 40px rgba(43,26,18,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:"Fraunces",Georgia,"Times New Roman",serif;line-height:1.15;color:var(--espresso)}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1140px,92%);margin-inline:auto}
+  section{padding:88px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel-ink);
+  }
+  #menu .eyebrow{color:var(--caramel-soft)}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--caramel);border-radius:2px}
+  .section-head{max-width:640px;margin-bottom:44px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:12px 0 12px}
+  .section-head p{color:var(--muted)}
+
+  /* ---------- Navigasi ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,245,238,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-badge{
+    width:42px;height:42px;border-radius:12px;background:var(--espresso);color:var(--cream);
+    display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.1rem;
+  }
+  .brand-name{font-family:"Fraunces",serif;font-weight:700;font-size:1.25rem;color:var(--espresso)}
+  .brand-name small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;gap:30px;align-items:center;list-style:none}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem;color:var(--ink)}
+  .nav-links a:hover{color:var(--caramel-ink)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;border:0;
+    font-weight:700;font-size:.95rem;padding:13px 24px;border-radius:999px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .3s ease;
+  }
+  .btn-wa{background:#25d366;color:#12291a}
+  .btn-wa:hover{background:#1fb857;transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,211,102,.35)}
+  .btn-solid{background:var(--espresso);color:var(--cream)}
+  .btn-solid:hover{background:var(--espresso-2);transform:translateY(-2px)}
+  .btn-outline{border:1.5px solid var(--espresso);color:var(--espresso);background:transparent}
+  .btn-outline:hover{background:var(--espresso);color:var(--cream)}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--espresso);margin:5px 0;border-radius:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 88px;background:
+    radial-gradient(900px 480px at 85% -10%,rgba(201,138,75,.22),transparent 60%),
+    radial-gradient(700px 500px at -10% 110%,rgba(43,26,18,.10),transparent 55%),var(--cream)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4rem);font-weight:700;margin:18px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--caramel-ink)}
+  .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:52ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+  .hero-facts{display:flex;gap:34px;flex-wrap:wrap}
+  .hero-facts div strong{display:block;font-family:"Fraunces",serif;font-size:1.35rem;color:var(--espresso)}
+  .hero-facts div span{font-size:.85rem;color:var(--muted)}
+  .hero-art{
+    position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+    background:linear-gradient(160deg,var(--espresso-2),var(--espresso) 55%,#1d110a);
+    aspect-ratio:4/4.6;display:flex;align-items:flex-end;padding:30px;
+  }
+  .hero-art::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 300px at 70% 18%,rgba(232,180,120,.35),transparent 60%)}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero-card{
+    position:relative;z-index:2;background:rgba(250,245,238,.96);border-radius:16px;padding:18px 20px;width:100%;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+  }
+  .hero-card strong{font-family:"Fraunces",serif;color:var(--espresso);font-size:1.05rem;display:block}
+  .hero-card span{font-size:.85rem;color:var(--muted)}
+  .hero-card .price{font-family:"Fraunces",serif;font-size:1.3rem;color:var(--caramel-ink);font-weight:700;white-space:nowrap}
+
+  /* ---------- Tentang ---------- */
+  .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+  .about-art{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;position:relative}
+  .about-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .about-copy p{color:var(--muted);margin-bottom:16px}
+  .about-points{list-style:none;margin-top:22px;display:grid;gap:14px}
+  .about-points li{display:flex;gap:12px;align-items:flex-start}
+  .about-points .dot{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--cream-2);color:var(--caramel-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-top:2px}
+  .about-points strong{color:var(--espresso)}
+
+  /* ---------- Menu ---------- */
+  #menu{background:var(--espresso);color:#efe4d6}
+  #menu h2{color:var(--cream)}
+  #menu .section-head p{color:#c9b6a4}
+  .menu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+  .menu-tab{
+    border:1.5px solid rgba(250,245,238,.28);background:transparent;color:#efe4d6;cursor:pointer;
+    padding:10px 22px;border-radius:999px;font:inherit;font-weight:600;font-size:.92rem;transition:all .2s ease;
+  }
+  .menu-tab:hover{border-color:var(--caramel-soft)}
+  .menu-tab.active{background:var(--caramel);border-color:var(--caramel);color:#241207}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .menu-item{
+    background:rgba(250,245,238,.05);border:1px solid rgba(250,245,238,.12);border-radius:var(--radius);
+    padding:22px;display:flex;gap:18px;align-items:flex-start;transition:transform .35s cubic-bezier(.34,1.4,.64,1),border-color .25s ease-out,background .25s ease-out,box-shadow .35s ease-out;
+  }
+  .menu-item:hover{border-color:rgba(232,180,120,.5);background:rgba(250,245,238,.08);transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.28)}
+  .menu-thumb{flex:0 0 74px;width:74px;height:74px;border-radius:14px;overflow:hidden;position:relative}
+  .menu-thumb svg{position:absolute;inset:0;width:100%;height:100%}
+  .menu-body{flex:1;min-width:0}
+  .menu-row{display:flex;align-items:baseline;gap:10px}
+  .menu-row h3{color:var(--cream);font-size:1.08rem}
+  .menu-row .dots{flex:1;border-bottom:2px dotted rgba(250,245,238,.25);transform:translateY(-4px)}
+  .menu-row .harga{font-family:"Fraunces",serif;font-weight:700;color:var(--caramel-soft);white-space:nowrap}
+  .menu-body p{font-size:.9rem;color:#c9b6a4;margin-top:5px}
+  .tag{display:inline-block;margin-top:9px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#241207;background:var(--caramel-soft);padding:3px 9px;border-radius:999px}
+  .menu-note{margin-top:30px;color:#c9b6a4;font-size:.92rem}
+
+  /* ---------- Galeri ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .gallery-item{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:1;box-shadow:0 10px 26px rgba(43,26,18,.10)}
+  .gallery-item svg{position:absolute;inset:0;width:100%;height:100%}
+  .gallery-item figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:var(--cream);font-size:.85rem;font-weight:600;
+    background:linear-gradient(transparent 25%,rgba(29,17,10,.88));text-shadow:0 1px 8px rgba(29,17,10,.5);
+  }
+  .gallery-item.tall{grid-row:span 2;aspect-ratio:auto}
+
+  /* ---------- Kunjungi / Kontak ---------- */
+  #kunjungi{background:var(--cream-2)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .visit-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 8px 24px rgba(43,26,18,.06)}
+  .visit-card h3{font-size:1.3rem;margin-bottom:18px}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .hours li:last-child{border-bottom:0}
+  .hours li span:first-child{color:var(--muted)}
+  .hours li span:last-child{font-weight:600}
+  .hours li.today span{color:var(--caramel-ink);font-weight:700}
+  .visit-card address{font-style:normal;color:var(--muted);margin-bottom:8px}
+  .visit-card .kontak-line{margin-bottom:8px;font-size:.95rem}
+  .visit-card .kontak-line strong{color:var(--espresso)}
+  .visit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--espresso);color:#c9b6a4;padding:52px 0 34px}
+  .footer-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+  footer .brand-name{color:var(--cream)}
+  footer p{font-size:.9rem;max-width:38ch}
+  .footer-links{list-style:none;display:grid;gap:9px}
+  .footer-links a{text-decoration:none;font-size:.92rem;display:inline-block;padding:8px 0}
+  .footer-links a:hover{color:var(--caramel-soft)}
+  .copyright{border-top:1px solid rgba(250,245,238,.14);padding-top:22px;font-size:.83rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* ---------- Gerak & mikrointeraksi (standar toolkit Zennn Dev) ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+  .reveal.tampak{opacity:1;transform:none}
+  .btn:active{transform:scale(.97)}
+  .menu-tab:active{transform:scale(.96)}
+  .gallery-item{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
+  .gallery-item:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(43,26,18,.18)}
+  .gallery-item svg{transition:transform .5s ease-out}
+  .gallery-item:hover svg{transform:scale(1.06)}
+  .visit-card{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
+  .visit-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(43,26,18,.12)}
+  .about-points li{transition:transform .25s ease-out}
+  .about-points li:hover{transform:translateX(4px)}
+  /* Hero: teks masuk berurutan, visual bergerak perlahan (ken-burns) */
+  .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-facts{animation:heroUp .55s ease-out both}
+  .hero h1{animation-delay:.07s}
+  .hero p.lead{animation-delay:.14s}
+  .hero-cta{animation-delay:.21s}
+  .hero-facts{animation-delay:.28s}
+  .hero-art{animation:heroIn .6s ease-out .1s both}
+  .hero-art svg{animation:kenburns 16s ease-in-out infinite alternate}
+  @keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes heroIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1.5%)}}
+  /* Strip promo berjalan */
+  .marquee{background:var(--espresso);color:var(--cream);overflow:hidden;padding:11px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-group{display:flex;align-items:center}
+  .marquee-group span{font-family:"Fraunces",serif;font-size:.9rem;letter-spacing:.03em;padding:0 24px;white-space:nowrap}
+  .marquee-group i{color:var(--caramel);font-style:normal}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .nav-links.buka{animation:none}
+    .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-facts,.hero-art,.hero-art svg,.marquee-track{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:920px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .hero-art{aspect-ratio:4/3}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .visit-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    section{padding:64px 0}
+    .menu-grid{grid-template-columns:1fr}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;background:#fff;z-index:60;
+      flex-direction:column;align-items:flex-start;padding:14px 6% 18px;gap:6px;
+      border:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 24px 44px rgba(43,26,18,.20);
+    }
+    .nav-links.buka{display:flex;animation:panelMasuk .28s cubic-bezier(.22,1,.36,1)}
+    @keyframes panelMasuk{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .nav-links a{display:block;padding:9px 2px}
+    header .wrap{position:relative}
+    .nav-toggle{display:block}
+    .nav .btn{display:none}
+    .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .hero-facts div strong{font-size:1.12rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGASI
+     GANTI: nama kedai, tagline kecil, dan tautan menu di bawah.
+     ============================================================ -->
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda">
+        <!-- GANTI: huruf inisial logo kedai Anda -->
+        <span class="brand-badge">KS</span>
+        <span class="brand-name">Kopi Senja
+          <!-- GANTI: tagline kecil di bawah nama -->
+          <small>Kedai Kopi &amp; Ruang Santai</small>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#kunjungi">Kunjungi Kami</a></li>
+      </ul>
+      <!-- GANTI: nomor WhatsApp tujuan tombol pesan (format: 628xxxxxxxxxx) -->
+      <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20pesan." target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO / BAGIAN PEMBUKA
+     GANTI: judul besar, kalimat pembuka, dan tiga angka fakta.
+     ============================================================ -->
+<section class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Diseduh manual, setiap hari</span>
+      <!-- GANTI: judul utama hero -->
+      <h1>Kopi yang baik tidak perlu <em>terburu-buru.</em></h1>
+      <!-- GANTI: paragraf pembuka -->
+      <p class="lead">Kami menyeduh biji arabika dan robusta dari petani Jawa Barat dengan metode manual brew. Datang untuk bekerja, berbincang, atau sekadar menunggu senja.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#menu">Lihat Menu</a>
+        <a class="btn btn-outline" href="#kunjungi">Jam Buka &amp; Lokasi</a>
+      </div>
+      <!-- GANTI: tiga fakta singkat (jenis biji, rentang harga, fasilitas) -->
+      <div class="hero-facts">
+        <div><strong>6+</strong><span>Metode seduh manual</span></div>
+        <div><strong>15 rb</strong><span>Harga mulai per gelas</span></div>
+        <div><strong>Wi-Fi</strong><span>&amp; colokan di tiap meja</span></div>
+      </div>
+    </div>
+    <div class="hero-art" role="img" aria-label="Ilustrasi cangkir kopi">
+      <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="290" cy="110" r="120" fill="#c98a4b" opacity="0.25"/>
+        <circle cx="90" cy="330" r="90" fill="#e8b478" opacity="0.15"/>
+        <g stroke="#e8b478" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M140 130 q10 -22 0 -44"/><path d="M200 130 q10 -22 0 -44"/><path d="M260 130 q10 -22 0 -44"/>
+        </g>
+        <path d="M110 150 h180 l-16 130 a30 30 0 0 1 -30 26 h-88 a30 30 0 0 1 -30 -26 z" fill="#faf5ee"/>
+        <path d="M290 175 q52 8 44 52 q-7 40 -58 38" fill="none" stroke="#faf5ee" stroke-width="13"/>
+        <path d="M118 178 h164 l-4 34 h-156 z" fill="#c98a4b"/>
+        <ellipse cx="200" cy="330" rx="130" ry="14" fill="#e8b478" opacity="0.5"/>
+      </svg>
+      <div class="hero-card">
+        <div>
+          <!-- GANTI: menu andalan yang ditampilkan di kartu hero -->
+          <strong>Menu Andalan: Senja Latte</strong>
+          <span>Espresso, susu segar, gula aren asli</span>
+        </div>
+        <span class="price">Rp22 rb</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STRIP PROMO BERJALAN
+     GANTI: teks strip promo yang berjalan di bawah hero.
+     ============================================================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span>Biji Lokal Pilihan</span><i>•</i><span>Sangrai Segar Setiap Minggu</span><i>•</i><span>Manual Brew V60</span><i>•</i><span>Wi-Fi Kencang &amp; Colokan di Tiap Meja</span><i>•</i><span>Harga Mulai Rp15 Ribu</span><i>•</i><span>Buka Setiap Hari</span><i>•</i>
+    </div>
+    <div class="marquee-group">
+      <span>Biji Lokal Pilihan</span><i>•</i><span>Sangrai Segar Setiap Minggu</span><i>•</i><span>Manual Brew V60</span><i>•</i><span>Wi-Fi Kencang &amp; Colokan di Tiap Meja</span><i>•</i><span>Harga Mulai Rp15 Ribu</span><i>•</i><span>Buka Setiap Hari</span><i>•</i>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TENTANG KEDAI
+     GANTI: cerita kedai dan tiga poin keunggulan di bawah.
+     GANTI FOTO: area bergambar di kiri adalah ilustrasi SVG.
+     Untuk memakai foto asli, hapus blok <div class="about-art">
+     lalu pasang <img src="foto-kedai.jpg" alt="..."> sebagai gantinya.
+     ============================================================ -->
+<section id="tentang">
+  <div class="wrap about-grid">
+    <div class="about-art reveal" role="img" aria-label="Ilustrasi suasana kedai">
+      <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="480" height="360" fill="#3d2718"/>
+        <rect y="240" width="480" height="120" fill="#2b1a12"/>
+        <circle cx="380" cy="80" r="52" fill="#e8b478" opacity="0.85"/>
+        <rect x="60" y="150" width="150" height="10" rx="5" fill="#c98a4b"/>
+        <rect x="76" y="160" width="8" height="80" fill="#c98a4b"/>
+        <rect x="186" y="160" width="8" height="80" fill="#c98a4b"/>
+        <rect x="250" y="170" width="170" height="10" rx="5" fill="#c98a4b"/>
+        <rect x="264" y="180" width="8" height="60" fill="#c98a4b"/>
+        <rect x="398" y="180" width="8" height="60" fill="#c98a4b"/>
+        <g fill="#faf5ee">
+          <rect x="86" y="118" width="34" height="32" rx="5"/><rect x="140" y="118" width="34" height="32" rx="5"/>
+        </g>
+        <g stroke="#faf5ee" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M296 128 q6 -14 0 -28"/><path d="M330 128 q6 -14 0 -28"/>
+        </g>
+        <path d="M282 132 h62 l-5 34 a10 10 0 0 1 -10 9 h-32 a10 10 0 0 1 -10 -9 z" fill="#faf5ee"/>
+      </svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Tentang Kami</span>
+      <!-- GANTI: judul dan cerita tentang kedai Anda -->
+      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);margin:12px 0 14px">Berawal dari garasi, tumbuh bersama tetangga.</h2>
+      <p>Kopi Senja dibuka pada 2021 di sebuah garasi rumah di Bandung. Awalnya hanya ada empat meja dan satu mesin espresso bekas. Sekarang kami punya ruang yang lebih luas, tetapi cara kami bekerja tidak berubah: biji digiling saat dipesan, susu tidak pernah dipanaskan dua kali.</p>
+      <p>Kami membeli biji langsung dari kelompok tani di Pangalengan dan Garut, disangrai dalam jumlah kecil setiap minggu supaya selalu segar.</p>
+      <!-- GANTI: poin-poin keunggulan kedai Anda -->
+      <ul class="about-points">
+        <li><span class="dot">1</span><p><strong>Biji lokal, sangrai mingguan.</strong> Profil sangrai medium yang menonjolkan rasa manis alami biji.</p></li>
+        <li><span class="dot">2</span><p><strong>Harga jujur.</strong> Menu mulai Rp15 ribu, tanpa biaya tersembunyi.</p></li>
+        <li><span class="dot">3</span><p><strong>Ruang untuk tinggal lama.</strong> Wi-Fi kencang, colokan di setiap meja, dan tidak ada batas waktu duduk.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MENU
+     Cara menambah menu baru: salin satu blok <article class="menu-item">
+     lalu ubah nama, deskripsi, dan harganya. Kategori ditentukan oleh
+     atribut data-kategori: "kopi", "nonkopi", atau "makanan".
+     GANTI: seluruh nama menu, deskripsi, dan harga di bawah.
+     ============================================================ -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Menu Kami</span>
+      <h2>Pilih cara menikmati sore Anda.</h2>
+      <p>Semua minuman bisa diatur tingkat manis dan kekuatan kopinya. Susu oat dan susu kedelai tersedia dengan tambahan Rp5 ribu.</p>
+    </div>
+    <div class="menu-tabs" role="tablist" aria-label="Kategori menu">
+      <button class="menu-tab active" data-tab="kopi" role="tab" aria-selected="true">Kopi</button>
+      <button class="menu-tab" data-tab="nonkopi" role="tab" aria-selected="false">Non-Kopi</button>
+      <button class="menu-tab" data-tab="makanan" role="tab" aria-selected="false">Makanan</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- Kategori: KOPI -->
+      <article class="menu-item" data-kategori="kopi">
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><path d="M20 26 h30 l-3 22 a6 6 0 0 1 -6 5 h-12 a6 6 0 0 1 -6 -5 z" fill="#faf5ee"/><path d="M50 31 q11 2 9 11 q-2 8 -12 7" fill="none" stroke="#faf5ee" stroke-width="4"/><path d="M22 30 h26 l-1 6 h-24 z" fill="#c98a4b"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Senja Latte</h3><span class="dots"></span><span class="harga">Rp22 rb</span></div>
+          <p>Espresso double shot, susu segar, dan gula aren. Tersedia panas atau dingin.</p>
+          <span class="tag">Paling Laris</span>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="kopi">
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><ellipse cx="37" cy="40" rx="17" ry="13" fill="#6b4423"/><ellipse cx="37" cy="38" rx="12" ry="8" fill="#8a5a2e"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>V60 Manual Brew</h3><span class="dots"></span><span class="harga">Rp25 rb</span></div>
+          <p>Biji single origin pilihan minggu ini, diseduh dengan metode pour over V60.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="kopi">
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><rect x="24" y="16" width="26" height="42" rx="4" fill="#faf5ee"/><rect x="24" y="16" width="26" height="16" rx="4" fill="#c98a4b"/><rect x="30" y="40" width="14" height="4" rx="2" fill="#c98a4b"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Es Kopi Susu Senja</h3><span class="dots"></span><span class="harga">Rp18 rb</span></div>
+          <p>Espresso, susu, dan krimer dengan rasa manis yang pas. Favorit untuk dibawa pulang.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="kopi">
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><path d="M22 24 h30 v10 a14 14 0 0 1 -14 14 h-2 a14 14 0 0 1 -14 -14 z" fill="#faf5ee"/><rect x="22" y="24" width="30" height="5" fill="#2b1a12"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Americano</h3><span class="dots"></span><span class="harga">Rp15 rb</span></div>
+          <p>Espresso dan air panas, tanpa gula. Rasa biji yang paling jujur.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="kopi">
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><path d="M20 26 h34 l-3 22 a6 6 0 0 1 -6 5 h-16 a6 6 0 0 1 -6 -5 z" fill="#faf5ee"/><path d="M20 26 h34 l-1 8 h-32 z" fill="#e8b478"/><circle cx="37" cy="44" r="4" fill="#c98a4b"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Cappuccino</h3><span class="dots"></span><span class="harga">Rp23 rb</span></div>
+          <p>Espresso, susu kukus, dan busa susu tebal dengan taburan cokelat.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="kopi">
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><path d="M24 14 h26 l3 44 h-32 z" fill="#faf5ee"/><path d="M25 26 h24 l1 10 h-26 z" fill="#6b4423"/><path d="M26 40 h22 l1 9 h-24 z" fill="#c98a4b"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Butterscotch Cold Brew</h3><span class="dots"></span><span class="harga">Rp26 rb</span></div>
+          <p>Kopi rendam dingin 18 jam dengan sirup butterscotch buatan sendiri.</p>
+          <span class="tag">Musiman</span>
+        </div>
+      </article>
+
+      <!-- Kategori: NON-KOPI -->
+      <article class="menu-item" data-kategori="nonkopi" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><path d="M24 14 h26 l3 44 h-32 z" fill="#7fae5a"/><path d="M25 26 h24 l1 10 h-26 z" fill="#a8c686"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Matcha Latte</h3><span class="dots"></span><span class="harga">Rp24 rb</span></div>
+          <p>Matcha seremonial whisk manual dengan susu segar. Manisnya ringan.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="nonkopi" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><path d="M24 14 h26 l3 44 h-32 z" fill="#8a4b2a"/><path d="M25 26 h24 l1 10 h-26 z" fill="#a86a3e"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Cokelat Panas</h3><span class="dots"></span><span class="harga">Rp20 rb</span></div>
+          <p>Cokelat 70% dilelehkan dengan susu, diberi sedikit garam laut di atasnya.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="nonkopi" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><path d="M24 14 h26 l3 44 h-32 z" fill="#d96f32"/><path d="M25 26 h24 l1 10 h-26 z" fill="#eda25f"/><circle cx="52" cy="14" r="6" fill="#7fae5a"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Es Teh Telang Lemon</h3><span class="dots"></span><span class="harga">Rp16 rb</span></div>
+          <p>Teh bunga telang yang berubah warna saat bertemu perasan lemon segar.</p>
+          <span class="tag">Segar</span>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="nonkopi" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><path d="M24 14 h26 l3 44 h-32 z" fill="#c94f42"/><path d="M25 26 h24 l1 10 h-26 z" fill="#dd7a6a"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Red Velvet Latte</h3><span class="dots"></span><span class="harga">Rp23 rb</span></div>
+          <p>Red velvet dengan susu dan krim keju tipis di bagian atas.</p>
+        </div>
+      </article>
+
+      <!-- Kategori: MAKANAN -->
+      <article class="menu-item" data-kategori="makanan" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><path d="M14 44 a23 12 0 0 1 46 0 z" fill="#e8b478"/><path d="M14 44 a23 12 0 0 1 46 0" fill="none" stroke="#c98a4b" stroke-width="3"/><circle cx="30" cy="36" r="3" fill="#6b4423"/><circle cx="44" cy="34" r="3" fill="#6b4423"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Croissant Mentega</h3><span class="dots"></span><span class="harga">Rp19 rb</span></div>
+          <p>Dipanggang segar setiap pagi, lapisan renyah dengan mentega asli.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="makanan" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><rect x="16" y="26" width="42" height="9" rx="4" fill="#e8b478"/><rect x="16" y="37" width="42" height="9" rx="4" fill="#c98a4b"/><rect x="30" y="29" width="6" height="3" fill="#7fae5a"/><rect x="40" y="40" width="6" height="3" fill="#c94f42"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Roti Bakar Senja</h3><span class="dots"></span><span class="harga">Rp17 rb</span></div>
+          <p>Roti bakar dua lapis dengan selai kaya dan meses cokelat, ala warung kopi klasik.</p>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="makanan" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#3d2718"/><ellipse cx="37" cy="42" rx="24" ry="12" fill="#faf5ee"/><path d="M20 38 q8 -10 17 -4 q9 -8 17 2 q-6 6 -17 5 q-11 1 -17 -3z" fill="#d9a441"/><circle cx="30" cy="35" r="2.5" fill="#c94f42"/><circle cx="44" cy="34" r="2.5" fill="#7fae5a"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Nasi Ayam Geprek</h3><span class="dots"></span><span class="harga">Rp25 rb</span></div>
+          <p>Ayam geprek sambal bawang dengan nasi hangat dan lalapan. Level pedas 1–5.</p>
+          <span class="tag">Mengenyangkan</span>
+        </div>
+      </article>
+      <article class="menu-item" data-kategori="makanan" hidden>
+        <div class="menu-thumb" aria-hidden="true">
+          <svg viewBox="0 0 74 74" preserveAspectRatio="xMidYMid slice"><rect width="74" height="74" fill="#241207"/><path d="M18 50 q4 -22 19 -22 q15 0 19 22 z" fill="#f3e9dc"/><path d="M24 36 q13 -6 26 0 l2 8 h-30 z" fill="#c98a4b"/><circle cx="37" cy="24" r="5" fill="#c94f42"/></svg>
+        </div>
+        <div class="menu-body">
+          <div class="menu-row"><h3>Basque Cheesecake</h3><span class="dots"></span><span class="harga">Rp28 rb</span></div>
+          <p>Cheesecake panggang dengan permukaan karamel gosong yang khas, per potong.</p>
+        </div>
+      </article>
+    </div>
+    <!-- GANTI: catatan di bawah menu (mis. info alergi atau metode pembayaran) -->
+    <p class="menu-note">Harga sudah termasuk pajak. Kami menerima tunai, QRIS, dan transfer bank. Beri tahu barista bila Anda punya alergi kacang atau susu.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERI
+     Saat ini galeri berisi ilustrasi SVG sebagai penanda posisi.
+     GANTI FOTO: ganti isi <svg> di tiap kotak dengan
+     <img src="nama-foto.jpg" alt="keterangan foto"> dan simpan
+     berkas foto di folder yang sama dengan berkas ini.
+     ============================================================ -->
+<section id="galeri">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galeri</span>
+      <h2>Suasana yang menunggu Anda.</h2>
+      <p>Sudut baca di dekat jendela, meja komunal untuk kerja kelompok, dan teras kecil untuk yang datang bersama anjingnya.</p>
+    </div>
+    <div class="gallery-grid stagger">
+      <figure class="gallery-item tall reveal">
+        <svg viewBox="0 0 300 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="620" fill="#3d2718"/><rect x="40" y="60" width="220" height="300" rx="10" fill="#e8b478" opacity="0.35"/><rect x="60" y="80" width="180" height="260" rx="6" fill="#faf5ee" opacity="0.18"/><rect y="430" width="300" height="190" fill="#2b1a12"/><rect x="50" y="400" width="200" height="12" rx="6" fill="#c98a4b"/><g fill="#faf5ee"><rect x="80" y="368" width="30" height="30" rx="4"/><rect x="190" y="368" width="30" height="30" rx="4"/></g></svg>
+        <figcaption>Sudut jendela, tempat favorit saat hujan</figcaption>
+      </figure>
+      <figure class="gallery-item reveal">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="#241207"/><circle cx="150" cy="140" r="62" fill="#6b4423"/><circle cx="150" cy="134" r="44" fill="#8a5a2e"/><circle cx="136" cy="124" r="10" fill="#a87c48" opacity="0.8"/><path d="M96 236 q54 -18 108 0" stroke="#c98a4b" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <figcaption>Biji sangrai mingguan</figcaption>
+      </figure>
+      <figure class="gallery-item reveal">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="#3d2718"/><rect x="60" y="90" width="180" height="14" rx="7" fill="#c98a4b"/><rect x="76" y="104" width="8" height="110" fill="#c98a4b"/><rect x="216" y="104" width="8" height="110" fill="#c98a4b"/><g fill="#faf5ee"><rect x="86" y="52" width="34" height="38" rx="4"/><rect x="134" y="52" width="34" height="38" rx="4"/><rect x="182" y="52" width="34" height="38" rx="4"/></g></svg>
+        <figcaption>Bar seduh manual brew</figcaption>
+      </figure>
+      <figure class="gallery-item reveal">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="#2b1a12"/><rect y="200" width="300" height="100" fill="#1d110a"/><circle cx="238" cy="66" r="34" fill="#e8b478"/><g fill="#7fae5a"><ellipse cx="52" cy="180" rx="26" ry="44"/><ellipse cx="96" cy="196" rx="18" ry="30"/></g><rect x="120" y="176" width="120" height="10" rx="5" fill="#c98a4b"/><rect x="132" y="186" width="7" height="52" fill="#c98a4b"/><rect x="222" y="186" width="7" height="52" fill="#c98a4b"/></svg>
+        <figcaption>Teras sore hari</figcaption>
+      </figure>
+      <figure class="gallery-item reveal">
+        <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="300" fill="#241207"/><g stroke="#e8b478" stroke-width="5" fill="none" stroke-linecap="round"><path d="M118 96 q8 -18 0 -36"/><path d="M152 96 q8 -18 0 -36"/><path d="M186 96 q8 -18 0 -36"/></g><path d="M96 116 h112 l-10 78 a16 16 0 0 1 -16 14 h-60 a16 16 0 0 1 -16 -14 z" fill="#faf5ee"/><path d="M104 140 h96 l-3 22 h-90 z" fill="#c98a4b"/></svg>
+        <figcaption>Seduhan pertama setiap pagi</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     JAM BUKA, LOKASI, KONTAK
+     GANTI: jam buka, alamat, nomor telepon, email, dan nomor
+     WhatsApp (format 628xxxxxxxxxx) pada bagian ini.
+     Hari yang sedang berjalan akan otomatis ditandai "Hari ini".
+     ============================================================ -->
+<section id="kunjungi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kunjungi Kami</span>
+      <h2>Mampir, kursi selalu tersedia.</h2>
+    </div>
+    <div class="visit-grid stagger">
+      <div class="visit-card reveal">
+        <h3>Jam Buka</h3>
+        <!-- GANTI: jam buka kedai Anda. Atribut data-hari: 1=Senin ... 0=Minggu -->
+        <ul class="hours" id="hoursList">
+          <li data-hari="1"><span>Senin</span><span>08.00 – 22.00</span></li>
+          <li data-hari="2"><span>Selasa</span><span>08.00 – 22.00</span></li>
+          <li data-hari="3"><span>Rabu</span><span>08.00 – 22.00</span></li>
+          <li data-hari="4"><span>Kamis</span><span>08.00 – 22.00</span></li>
+          <li data-hari="5"><span>Jumat</span><span>08.00 – 23.00</span></li>
+          <li data-hari="6"><span>Sabtu</span><span>07.00 – 23.00</span></li>
+          <li data-hari="0"><span>Minggu</span><span>07.00 – 22.00</span></li>
+        </ul>
+        <p style="margin-top:16px;color:var(--muted);font-size:.9rem">Dapur tutup 30 menit sebelum jam tutup. Hari libur nasional mengikuti jam Minggu.</p>
+      </div>
+      <div class="visit-card reveal">
+        <h3>Lokasi &amp; Kontak</h3>
+        <!-- GANTI: alamat lengkap kedai Anda -->
+        <address>
+          Jl. Senja Raya No. 12, Kel. Sukamaju,<br>
+          Kec. Coblong, Kota Bandung, Jawa Barat 40135
+        </address>
+        <!-- GANTI: nomor telepon dan email kedai -->
+        <p class="kontak-line">Telepon: <strong>(022) 123-4567</strong></p>
+        <p class="kontak-line">Email: <strong>halo@kopisenja.id</strong></p>
+        <p class="kontak-line">Parkir: tersedia untuk motor dan mobil di halaman belakang.</p>
+        <div class="visit-actions">
+          <!-- GANTI: nomor WhatsApp (628xxxxxxxxxx) dan isi pesan awal -->
+          <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja%2C%20saya%20mau%20pesan%20untuk%20diambil%20nanti." target="_blank" rel="noopener">Pesan via WhatsApp</a>
+          <!-- GANTI: tautan Google Maps menuju kedai Anda -->
+          <a class="btn btn-outline" href="https://maps.google.com/?q=Bandung" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     GANTI: nama kedai, keterangan singkat, dan tahun hak cipta.
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name" style="font-size:1.3rem">Kopi Senja</span>
+        <p>Kedai kopi lingkungan dengan biji lokal dan harga jujur. Buka setiap hari.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#kunjungi">Jam Buka &amp; Lokasi</a></li>
+      </ul>
+      <ul class="footer-links">
+        <!-- GANTI: tautan media sosial kedai Anda -->
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="copyright">
+      <!-- GANTI: nama pemilik dan tahun -->
+      <span>© 2026 Kopi Senja. Seluruh hak cipta dilindungi.</span>
+      <span>Template oleh Steady Badger Studio</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navigasi seluler: tombol hamburger membuka/menutup daftar tautan.
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function () {
+    var buka = navLinks.classList.toggle('buka');
+    navToggle.setAttribute('aria-expanded', buka ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') navLinks.classList.remove('buka');
+  });
+
+  // Tab kategori menu: tampilkan hanya menu dari kategori yang dipilih.
+  var tabs = document.querySelectorAll('.menu-tab');
+  var items = document.querySelectorAll('.menu-item');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      var kat = tab.getAttribute('data-tab');
+      items.forEach(function (item) {
+        item.hidden = item.getAttribute('data-kategori') !== kat;
+      });
+    });
+  });
+
+  // Tandai baris jam buka untuk hari ini.
+  var hariIni = new Date().getDay();
+  document.querySelectorAll('#hoursList li').forEach(function (li) {
+    if (parseInt(li.getAttribute('data-hari'), 10) === hariIni) {
+      li.classList.add('today');
+      li.querySelector('span').textContent += ' · Hari ini';
+    }
+  });
+
+  // Stagger: jeda bertingkat (maks. 450 mdtk) untuk elemen .reveal dalam satu grup.
+  document.querySelectorAll('.stagger').forEach(function (grup) {
+    var urutan = 0;
+    Array.prototype.forEach.call(grup.children, function (anak) {
+      if (anak.classList.contains('reveal')) {
+        anak.style.setProperty('--d', Math.min(urutan * 75, 450) + 'ms');
+        urutan++;
+      }
+    });
+  });
+
+  // Animasi masuk halus saat bagian halaman terlihat di layar.
+  var pengamat = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('tampak');
+        pengamat.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px 20% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { pengamat.observe(el); });
+
+  // Pengaman terakhir: konten tidak boleh tertahan tak terlihat —
+  // paksa semua elemen tampil paling lambat 4 detik setelah halaman dimuat.
+  setTimeout(function () {
+    document.querySelectorAll('.reveal:not(.tampak)').forEach(function (el) { el.classList.add('tampak'); });
+  }, 4000);
+</script>
+</body>
+</html>

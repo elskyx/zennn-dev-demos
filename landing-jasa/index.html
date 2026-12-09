@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- GANTI: judul tab browser dan deskripsi untuk mesin pencari -->
+<title>Nusa Studio — Jasa Pembuatan Website untuk UMKM</title>
+<meta name="description" content="Jasa pembuatan website company profile dan toko online untuk UMKM. Paket jelas, harga transparan, pengerjaan 7–14 hari. Konsultasi gratis via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     GANTI WARNA: ubah nilai variabel di bawah untuk mengganti
+     warna brand Anda. --navy = warna gelap utama,
+     --accent = warna aksen tombol dan sorotan, --paper = latar.
+     ============================================================ */
+  :root{
+    --navy:#101d33;
+    --navy-2:#1a2c4a;
+    --accent:#c2431f;
+    --accent-soft:#ffb59d;
+    --paper:#fbfaf7;
+    --paper-2:#f1eee7;
+    --ink:#22304a;
+    --muted:#66738a;
+    --line:#e3ded2;
+    --radius:18px;
+    --shadow:0 18px 42px rgba(16,29,51,.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.2;color:var(--navy)}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
+  svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1140px,92%);margin-inline:auto}
+  section{padding:88px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--accent);border-radius:2px}
+  .section-head{max-width:660px;margin-bottom:46px}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.55rem);margin:12px 0 12px}
+  .section-head p{color:var(--muted)}
+
+  /* ---------- Navigasi ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-badge{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem}
+  .brand-name{font-family:"Sora",sans-serif;font-weight:700;font-size:1.22rem;color:var(--navy)}
+  .brand-name small{display:block;font-family:"Inter",sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;gap:30px;align-items:center;list-style:none}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem}
+  .nav-links a:hover{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;border:0;font:inherit;font-weight:700;font-size:.95rem;padding:13px 24px;border-radius:999px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .3s ease}
+  .btn-wa{background:#25d366;color:#12291a}
+  .btn-wa:hover{background:#1fb857;transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,211,102,.35)}
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-solid:hover{background:#a83715;transform:translateY(-2px);box-shadow:0 12px 24px rgba(194,67,31,.32)}
+  .btn-outline{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
+  .btn-outline:hover{background:var(--navy);color:#fff}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:76px 0 92px;background:
+    radial-gradient(880px 460px at 88% -10%,rgba(194,67,31,.13),transparent 60%),
+    radial-gradient(680px 480px at -12% 108%,rgba(16,29,51,.08),transparent 55%),var(--paper)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero-grid>*{min-width:0}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,3.8rem);font-weight:800;margin:18px 0}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:54ch;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .hero-points{list-style:none;display:grid;gap:10px}
+  .hero-points li{display:flex;gap:11px;align-items:flex-start;font-size:.96rem}
+  .hero-points .cek{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--paper-2);color:var(--accent);display:grid;place-items:center;font-size:.78rem;font-weight:800;margin-top:2px}
+  .hero-mock{
+    background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;
+  }
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;background:#d8d2c4}
+  .mock-bar i:first-child{background:#c2431f}
+  .mock-bar span{margin-left:8px;font-size:.78rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+  .mock-body{padding:26px}
+  .mock-body .garis{height:12px;border-radius:6px;background:var(--paper-2);margin-bottom:12px}
+  .mock-body .garis.judul{height:22px;width:72%;background:var(--navy);opacity:.88}
+  .mock-body .garis.pendek{width:46%}
+  .mock-body .tombol{display:inline-block;margin-top:6px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;padding:9px 18px;border-radius:999px}
+  .mock-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+  .mock-cards div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
+  .mock-cards b{display:block;font-family:"Sora",sans-serif;font-size:.86rem;color:var(--navy);margin-bottom:5px}
+  .mock-cards span{font-size:.76rem;color:var(--muted);line-height:1.45;display:block}
+  .hero-note{margin-top:16px;font-size:.85rem;color:var(--muted);text-align:center}
+
+  /* ---------- Layanan ---------- */
+  .layanan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .layanan-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease}
+  .layanan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .layanan-ikon{width:52px;height:52px;border-radius:15px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:18px}
+  .layanan-card h3{font-size:1.18rem;margin-bottom:9px}
+  .layanan-card p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
+  .layanan-card ul{list-style:none;display:grid;gap:8px;font-size:.9rem}
+  .layanan-card ul li{display:flex;gap:9px}
+  .layanan-card ul li::before{content:"—";color:var(--accent);font-weight:700}
+
+  /* ---------- Cara kerja ---------- */
+  #proses{background:var(--paper-2)}
+  .proses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:langkah}
+  .proses-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+  .proses-item .nomor{font-family:"Sora",sans-serif;font-weight:800;font-size:1.9rem;color:var(--accent);display:block;margin-bottom:10px}
+  .proses-item h3{font-size:1.05rem;margin-bottom:7px}
+  .proses-item p{font-size:.9rem;color:var(--muted)}
+
+  /* ---------- Harga ---------- */
+  .harga-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .paket{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+  .paket.unggulan{background:var(--navy);color:#dbe3f0;border-color:var(--navy);box-shadow:var(--shadow)}
+  .paket .label{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .paket.unggulan .label{color:var(--accent-soft)}
+  .paket h3{font-size:1.3rem;margin:8px 0 4px}
+  .paket.unggulan h3{color:#fff}
+  .paket .harga{font-family:"Sora",sans-serif;font-size:2rem;font-weight:800;color:var(--navy);margin:12px 0 4px}
+  .paket.unggulan .harga{color:#fff}
+  .paket .harga small{font-size:.85rem;font-weight:600;color:var(--muted)}
+  .paket.unggulan .harga small{color:#a9b7cf}
+  .paket .untuk{font-size:.9rem;color:var(--muted);margin-bottom:20px}
+  .paket.unggulan .untuk{color:#a9b7cf}
+  .paket ul{list-style:none;display:grid;gap:10px;font-size:.92rem;margin-bottom:28px}
+  .paket ul li{display:flex;gap:10px;align-items:flex-start}
+  .paket ul li::before{content:"✓";color:var(--accent);font-weight:800}
+  .paket ul li.tidak{color:var(--muted);opacity:.75}
+  .paket ul li.tidak::before{content:"–";color:var(--muted)}
+  .paket .btn{margin-top:auto;justify-content:center}
+  .paket.unggulan .btn-outline{border-color:#fff;color:#fff}
+  .paket.unggulan .btn-outline:hover{background:#fff;color:var(--navy)}
+  .harga-note{margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem}
+
+  /* ---------- Portofolio ---------- */
+  #portofolio{background:var(--navy);color:#dbe3f0}
+  #portofolio h2{color:#fff}
+  #portofolio .section-head p{color:#a9b7cf}
+  .porto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .porto-item{background:var(--navy-2);border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden}
+  .porto-art{aspect-ratio:16/10;position:relative}
+  .porto-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .porto-body{padding:22px}
+  .porto-body h3{color:#fff;font-size:1.08rem;margin-bottom:6px}
+  .porto-body p{font-size:.9rem;color:#a9b7cf}
+  .porto-jenis{display:inline-block;margin-bottom:10px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft)}
+
+  /* ---------- Testimoni ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .testi-card{background:#fff;border:1px dashed var(--accent);border-radius:22px;padding:28px;position:relative}
+  .testi-badge{position:absolute;top:-13px;left:24px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+  .testi-card blockquote{font-size:.97rem;color:var(--ink);margin:8px 0 16px}
+  .testi-siapa{display:flex;align-items:center;gap:12px}
+  .testi-ava{width:42px;height:42px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:700;color:var(--navy)}
+  .testi-siapa strong{display:block;font-size:.92rem;color:var(--navy)}
+  .testi-siapa span{font-size:.82rem;color:var(--muted)}
+
+  /* ---------- FAQ ---------- */
+  #faq{background:var(--paper-2)}
+  .faq-list{max-width:780px;margin-inline:auto;display:grid;gap:12px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .faq-item summary{cursor:pointer;padding:19px 22px;font-weight:700;font-family:"Sora",sans-serif;font-size:.99rem;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";font-size:1.3rem;color:var(--accent);font-weight:800;line-height:1}
+  .faq-item[open ] summary::after{content:"–"}
+  .faq-item .isi{padding:0 22px 20px;color:var(--muted);font-size:.94rem}
+
+  /* ---------- CTA penutup ---------- */
+  .cta-box{background:var(--navy);border-radius:28px;padding:56px 40px;text-align:center;color:#dbe3f0;position:relative;overflow:hidden}
+  .cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 260px at 50% -20%,rgba(194,67,31,.35),transparent 65%)}
+  .cta-box h2{color:#fff;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:14px;position:relative}
+  .cta-box p{max-width:56ch;margin:0 auto 28px;color:#a9b7cf;position:relative}
+  .cta-box .btn{position:relative}
+  .cta-box .kecil{display:block;margin-top:18px;font-size:.85rem;color:#a9b7cf;position:relative}
+
+  /* ---------- Footer ---------- */
+  footer{padding:46px 0 32px;border-top:1px solid var(--line)}
+  .footer-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:28px}
+  footer p{font-size:.9rem;color:var(--muted);max-width:38ch}
+  .footer-links{list-style:none;display:grid;gap:9px}
+  .footer-links a{text-decoration:none;font-size:.92rem;display:inline-block;padding:8px 0}
+  .footer-links a:hover{color:var(--accent)}
+  .copyright{border-top:1px solid var(--line);padding-top:20px;font-size:.83rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* ---------- Gerak & mikrointeraksi (standar toolkit Zennn Dev) ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+  .reveal.tampak{opacity:1;transform:none}
+  .btn:active{transform:scale(.97)}
+  .layanan-ikon{transition:transform .25s ease-out}
+  .layanan-card:hover .layanan-ikon{transform:scale(1.07) rotate(-3deg)}
+  .paket{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
+  .paket:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .paket.unggulan:hover{box-shadow:0 26px 50px rgba(16,29,51,.30)}
+  .proses-item{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
+  .proses-item:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,29,51,.10)}
+  .porto-item{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
+  .porto-item:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.30)}
+  .porto-art svg{transition:transform .5s ease-out}
+  .porto-item:hover .porto-art svg{transform:scale(1.06)}
+  .testi-card{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
+  .testi-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,29,51,.10)}
+  .faq-item summary{transition:background .2s ease-out}
+  .faq-item summary:hover{background:var(--paper-2)}
+  /* Hero: teks masuk berurutan, mockup melayang halus */
+  .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-points{animation:heroUp .55s ease-out both}
+  .hero h1{animation-delay:.07s}
+  .hero p.lead{animation-delay:.14s}
+  .hero-cta{animation-delay:.21s}
+  .hero-points{animation-delay:.28s}
+  .hero-mock{animation:heroIn .6s ease-out .1s both,floaty 7s ease-in-out 1.2s infinite alternate}
+  @keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes heroIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+  /* Strip layanan berjalan */
+  .marquee{background:var(--navy);color:#fff;overflow:hidden;padding:11px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-group{display:flex;align-items:center}
+  .marquee-group span{font-family:"Sora",sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.03em;padding:0 24px;white-space:nowrap}
+  .marquee-group i{color:var(--accent-soft);font-style:normal}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .nav-links.buka{animation:none}
+    .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-points,.hero-mock,.marquee-track{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .layanan-grid,.harga-grid,.porto-grid,.testi-grid{grid-template-columns:1fr 1fr}
+    .proses-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:680px){
+    section{padding:64px 0}
+    .layanan-grid,.harga-grid,.porto-grid,.testi-grid,.proses-grid{grid-template-columns:1fr}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;z-index:60;flex-direction:column;align-items:flex-start;padding:14px 6% 18px;gap:6px;border:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 24px 44px rgba(16,29,51,.18)}
+    .nav-links.buka{display:flex;animation:panelMasuk .28s cubic-bezier(.22,1,.36,1)}
+    @keyframes panelMasuk{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .nav-links a{display:block;padding:9px 2px}
+    header .wrap{position:relative}
+    .nav-toggle{display:block}
+    .nav .btn{display:none}
+    .mock-cards{grid-template-columns:1fr}
+    .cta-box{padding:44px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGASI
+     GANTI: nama studio/bisnis jasa, tagline kecil, dan nomor
+     WhatsApp pada tombol (format: 628xxxxxxxxxx).
+     ============================================================ -->
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda">
+        <!-- GANTI: huruf inisial logo bisnis Anda -->
+        <span class="brand-badge">NS</span>
+        <span class="brand-name">Nusa Studio
+          <!-- GANTI: tagline kecil di bawah nama -->
+          <small>Jasa Pembuatan Website</small>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#portofolio">Portofolio</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <!-- GANTI: nomor WhatsApp tujuan (628xxxxxxxxxx) dan isi pesan awal -->
+      <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Nusa%20Studio%2C%20saya%20mau%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener">Konsultasi Gratis</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO / BAGIAN PEMBUKA
+     GANTI: judul besar, paragraf pembuka, dan tiga poin ceklis.
+     Kotak di kanan adalah ilustrasi tampilan website (mockup),
+     bukan foto — teks di dalamnya boleh diganti mengikuti contoh.
+     ============================================================ -->
+<section class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Untuk UMKM &amp; Bisnis Lokal</span>
+      <!-- GANTI: judul utama hero -->
+      <h1>Website rapi untuk bisnis yang ingin <em>naik kelas.</em></h1>
+      <!-- GANTI: paragraf pembuka -->
+      <p class="lead">Kami membuat website company profile dan toko online yang cepat dibuka, enak dibaca di HP, dan mudah Anda kelola sendiri. Harga dan isi paket jelas sejak awal — tanpa biaya siluman.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#harga">Lihat Paket Harga</a>
+        <a class="btn btn-outline" href="#portofolio">Lihat Portofolio</a>
+      </div>
+      <!-- GANTI: tiga keunggulan utama jasa Anda -->
+      <ul class="hero-points">
+        <li><span class="cek">✓</span><span><strong>Pengerjaan 7–14 hari</strong> sejak materi diterima lengkap.</span></li>
+        <li><span class="cek">✓</span><span><strong>Bisa diedit sendiri</strong> — ada panduan dan sesi tanya jawab setelah serah terima.</span></li>
+        <li><span class="cek">✓</span><span><strong>Garansi revisi</strong> sesuai paket, plus perbaikan bug 30 hari.</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="hero-mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>website-bisnis-anda.com</span></div>
+        <div class="mock-body">
+          <!-- GANTI: contoh teks pada ilustrasi mockup (opsional) -->
+          <div class="garis judul"></div>
+          <div class="garis"></div>
+          <div class="garis pendek"></div>
+          <span class="tombol">Hubungi Kami</span>
+          <div class="mock-cards">
+            <div><b>Profil Usaha</b><span>Cerita dan keunggulan bisnis Anda.</span></div>
+            <div><b>Katalog Produk</b><span>Foto, harga, dan tombol pesan.</span></div>
+            <div><b>Peta &amp; Kontak</b><span>Alamat, jam buka, dan WhatsApp.</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="hero-note">Ilustrasi tampilan — hasil akhir menyesuaikan brand dan materi bisnis Anda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STRIP LAYANAN BERJALAN
+     GANTI: teks strip yang berjalan di bawah hero.
+     ============================================================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span>Website Company Profile</span><i>•</i><span>Toko Online</span><i>•</i><span>Landing Page Promosi</span><i>•</i><span>Redesain Website</span><i>•</i><span>SEO Dasar Termasuk</span><i>•</i><span>Garansi Bug 30 Hari</span><i>•</i><span>Konsultasi Gratis</span><i>•</i>
+    </div>
+    <div class="marquee-group">
+      <span>Website Company Profile</span><i>•</i><span>Toko Online</span><i>•</i><span>Landing Page Promosi</span><i>•</i><span>Redesain Website</span><i>•</i><span>SEO Dasar Termasuk</span><i>•</i><span>Garansi Bug 30 Hari</span><i>•</i><span>Konsultasi Gratis</span><i>•</i>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LAYANAN
+     GANTI: nama layanan, deskripsi, dan daftar isi tiap kartu.
+     Untuk menambah layanan, salin satu blok <article class="layanan-card">.
+     ============================================================ -->
+<section id="layanan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Layanan Kami</span>
+      <h2>Tiga layanan, satu tujuan: bisnis Anda mudah ditemukan.</h2>
+      <p>Pilih sesuai kebutuhan. Semua paket sudah termasuk desain responsif dan pengaturan dasar agar website mudah ditemukan di Google.</p>
+    </div>
+    <div class="layanan-grid stagger">
+      <article class="layanan-card reveal">
+        <div class="layanan-ikon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg>
+        </div>
+        <!-- GANTI: layanan pertama -->
+        <h3>Website Company Profile</h3>
+        <p>Website profil perusahaan untuk membangun kepercayaan calon klien dan mitra.</p>
+        <ul>
+          <li>Halaman profil, layanan, dan tim</li>
+          <li>Galeri foto kegiatan/produk</li>
+          <li>Formulir kontak dan peta lokasi</li>
+        </ul>
+      </article>
+      <article class="layanan-card reveal">
+        <div class="layanan-ikon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+        </div>
+        <!-- GANTI: layanan kedua -->
+        <h3>Toko Online</h3>
+        <p>Katalog produk dengan pemesanan lewat WhatsApp atau pembayaran online.</p>
+        <ul>
+          <li>Katalog produk dengan kategori</li>
+          <li>Tombol pesan langsung ke WhatsApp</li>
+          <li>Opsi pembayaran QRIS/transfer</li>
+        </ul>
+      </article>
+      <article class="layanan-card reveal">
+        <div class="layanan-ikon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <!-- GANTI: layanan ketiga -->
+        <h3>Redesain &amp; Perawatan</h3>
+        <p>Memperbarui website lama yang lambat atau tidak rapi di HP, plus perawatan rutin.</p>
+        <ul>
+          <li>Audit kecepatan dan tampilan</li>
+          <li>Desain ulang mengikuti brand</li>
+          <li>Paket perawatan bulanan tersedia</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CARA KERJA
+     GANTI: langkah-langkah proses kerja Anda bila berbeda.
+     ============================================================ -->
+<section id="proses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cara Kerja</span>
+      <h2>Empat langkah, tanpa drama.</h2>
+    </div>
+    <div class="proses-grid stagger">
+      <div class="proses-item reveal"><span class="nomor">01</span><h3>Konsultasi</h3><p>Ceritakan bisnis dan kebutuhan Anda lewat WhatsApp. Kami balas dengan rekomendasi paket, bukan paksaan.</p></div>
+      <div class="proses-item reveal"><span class="nomor">02</span><h3>Kirim Materi</h3><p>Logo, foto, dan teks profil. Belum punya? Kami bantu susun dari wawancara singkat.</p></div>
+      <div class="proses-item reveal"><span class="nomor">03</span><h3>Pengerjaan &amp; Revisi</h3><p>Anda menerima tautan pratinjau, memberi masukan, dan kami revisi sesuai jatah paket.</p></div>
+      <div class="proses-item reveal"><span class="nomor">04</span><h3>Serah Terima</h3><p>Website tayang di domain Anda, lengkap dengan panduan pengelolaan dan masa garansi bug.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HARGA / PAKET
+     GANTI: nama paket, harga, dan daftar isi tiap paket.
+     Paket tengah memakai class "paket unggulan" agar tampil
+     menonjol — pindahkan class itu bila paket andalan Anda berbeda.
+     Tautan tombol memakai nomor WhatsApp yang sama dengan navigasi.
+     ============================================================ -->
+<section id="harga">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Paket Harga</span>
+      <h2>Harga jelas sejak awal.</h2>
+      <p>Sekali bayar untuk pembuatan. Biaya tahunan hanya domain dan hosting milik Anda sendiri — kami bantu prosesnya, tanpa mark-up.</p>
+    </div>
+    <div class="harga-grid stagger">
+      <article class="paket reveal">
+        <span class="label">Paket Awal</span>
+        <!-- GANTI: nama dan harga paket pertama -->
+        <h3>Landing Page</h3>
+        <p class="harga">Rp499 rb<small> /proyek</small></p>
+        <p class="untuk">Untuk promosi satu produk atau jasa tertentu.</p>
+        <ul>
+          <li>1 halaman panjang (landing page)</li>
+          <li>Desain responsif HP &amp; komputer</li>
+          <li>Tombol WhatsApp &amp; formulir kontak</li>
+          <li>Pengaturan SEO dasar</li>
+          <li class="tidak">Halaman tambahan</li>
+          <li class="tidak">Katalog produk</li>
+          <li>Revisi minor 1 kali</li>
+        </ul>
+        <!-- GANTI: nomor WhatsApp (628xxxxxxxxxx) -->
+        <a class="btn btn-outline" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20Paket%20Landing%20Page." target="_blank" rel="noopener">Pilih Paket Ini</a>
+      </article>
+      <article class="paket unggulan reveal">
+        <span class="label">Paling Banyak Dipilih</span>
+        <!-- GANTI: nama dan harga paket kedua -->
+        <h3>Company Profile</h3>
+        <p class="harga">Rp1,49 jt<small> /proyek</small></p>
+        <p class="untuk">Untuk profil perusahaan dan portofolio layanan.</p>
+        <ul>
+          <li>Sampai 6 halaman</li>
+          <li>Desain responsif HP &amp; komputer</li>
+          <li>Galeri foto &amp; halaman layanan</li>
+          <li>Tombol WhatsApp &amp; peta lokasi</li>
+          <li>Pengaturan SEO dasar + Google Maps</li>
+          <li class="tidak">Katalog produk</li>
+          <li>Revisi minor 2 kali</li>
+        </ul>
+        <a class="btn btn-solid" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20Paket%20Company%20Profile." target="_blank" rel="noopener">Pilih Paket Ini</a>
+      </article>
+      <article class="paket reveal">
+        <span class="label">Paket Lengkap</span>
+        <!-- GANTI: nama dan harga paket ketiga -->
+        <h3>Toko Online</h3>
+        <p class="harga">Rp2,99 jt<small> /proyek</small></p>
+        <p class="untuk">Untuk jualan online dengan katalog produk.</p>
+        <ul>
+          <li>Semua isi Paket Company Profile</li>
+          <li>Katalog produk dengan kategori</li>
+          <li>Pemesanan via WhatsApp terstruktur</li>
+          <li>Opsi pembayaran QRIS/transfer</li>
+          <li>Panduan mengelola produk sendiri</li>
+          <li>Revisi minor 3 kali</li>
+        </ul>
+        <a class="btn btn-outline" href="https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20Paket%20Toko%20Online." target="_blank" rel="noopener">Pilih Paket Ini</a>
+      </article>
+    </div>
+    <!-- GANTI: catatan di bawah tabel harga -->
+    <p class="harga-note">Butuh fitur khusus di luar paket, misalnya sistem booking atau katalog besar? Ceritakan lewat WhatsApp — kami hitung biayanya di depan, bukan di belakang.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTOFOLIO
+     Gambar pada tiap kartu adalah ilustrasi SVG penanda posisi.
+     GANTI FOTO: ganti isi <svg> di dalam <div class="porto-art">
+     dengan <img src="nama-foto.jpg" alt="keterangan"> dan simpan
+     berkas foto di folder yang sama.
+     GANTI: nama proyek, jenis, dan keterangan tiap kartu dengan
+     proyek asli Anda. Jangan menampilkan proyek yang tidak pernah
+     Anda kerjakan.
+     ============================================================ -->
+<section id="portofolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Portofolio</span>
+      <h2>Contoh pekerjaan terakhir.</h2>
+      <p>Tiga contoh tampilan dari proyek yang pernah kami kerjakan. Nama klien disamarkan atas permintaan mereka; detail lengkap bisa kami ceritakan saat konsultasi.</p>
+    </div>
+    <div class="porto-grid stagger">
+      <article class="porto-item reveal">
+        <div class="porto-art" role="img" aria-label="Ilustrasi website kedai kopi">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="#3d2718"/><circle cx="320" cy="52" r="70" fill="#c98a4b" opacity="0.3"/><path d="M120 78 h90 l-8 62 a14 14 0 0 1 -14 12 h-44 a14 14 0 0 1 -14 -12 z" fill="#faf5ee"/><path d="M210 94 q30 5 25 30 q-4 22 -33 21" fill="none" stroke="#faf5ee" stroke-width="8"/><rect x="52" y="182" width="180" height="12" rx="6" fill="#e8b478" opacity="0.7"/><rect x="52" y="204" width="120" height="10" rx="5" fill="#e8b478" opacity="0.45"/></svg>
+        </div>
+        <div class="porto-body">
+          <span class="porto-jenis">Website Kedai Kopi</span>
+          <!-- GANTI: contoh proyek pertama -->
+          <h3>Kedai Kopi di Bandung</h3>
+          <p>Menu interaktif per kategori dan tombol pesan WhatsApp. Pemilik kini memperbarui menu sendiri tanpa menunggu kami.</p>
+        </div>
+      </article>
+      <article class="porto-item reveal">
+        <div class="porto-art" role="img" aria-label="Ilustrasi website klinik">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="#e9f2f0"/><rect x="150" y="52" width="100" height="140" rx="12" fill="#fff" stroke="#cfe0db"/><rect x="182" y="76" width="36" height="36" rx="6" fill="#2e7d6b"/><path d="M200 84 v20 M190 94 h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="168" y="128" width="64" height="9" rx="4" fill="#cfe0db"/><rect x="176" y="146" width="48" height="9" rx="4" fill="#cfe0db"/><rect x="52" y="200" width="150" height="11" rx="5" fill="#2e7d6b" opacity="0.5"/><rect x="52" y="220" width="100" height="9" rx="4" fill="#2e7d6b" opacity="0.3"/></svg>
+        </div>
+        <div class="porto-body">
+          <span class="porto-jenis">Company Profile</span>
+          <!-- GANTI: contoh proyek kedua -->
+          <h3>Klinik Gigi Keluarga</h3>
+          <p>Profil dokter, jadwal praktik, dan tombol janji temu via WhatsApp. Kunjungan dari pencarian Google naik dalam tiga bulan pertama.</p>
+        </div>
+      </article>
+      <article class="porto-item reveal">
+        <div class="porto-art" role="img" aria-label="Ilustrasi toko online butik">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="#f6ecec"/><g fill="#fff" stroke="#e3cccc"><rect x="56" y="58" width="84" height="110" rx="10"/><rect x="158" y="58" width="84" height="110" rx="10"/><rect x="260" y="58" width="84" height="110" rx="10"/></g><g fill="#b8546a"><path d="M84 78 q14 -12 28 0 l4 26 h-36 z"/><circle cx="200" cy="92" r="15"/><path d="M286 80 h30 l6 24 h-42 z"/></g><g fill="#d9a0ae"><rect x="70" y="126" width="56" height="8" rx="4"/><rect x="172" y="126" width="56" height="8" rx="4"/><rect x="274" y="126" width="56" height="8" rx="4"/></g><rect x="52" y="200" width="140" height="11" rx="5" fill="#b8546a" opacity="0.45"/></svg>
+        </div>
+        <div class="porto-body">
+          <span class="porto-jenis">Toko Online</span>
+          <!-- GANTI: contoh proyek ketiga -->
+          <h3>Butik Busana Muslim</h3>
+          <p>Katalog 80+ produk dengan pemesanan terstruktur ke WhatsApp admin. Pemilik mengelola stok dan harga sendiri.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONI — PENTING, BACA DULU:
+     Tiga kartu di bawah adalah CONTOH FORMAT (placeholder) dengan
+     nama samaran. Kata-katanya BUKAN kutipan klien sungguhan.
+     GANTI seluruh isi kartu ini dengan testimoni asli dari klien
+     Anda (dengan izin mereka) sebelum website diterbitkan.
+     Bila belum punya testimoni, hapus seluruh bagian ini —
+     jangan menerbitkan testimoni karangan sebagai bukti sosial.
+     ============================================================ -->
+<section id="testimoni">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimoni</span>
+      <h2>Kata mereka yang pernah bekerja sama.</h2>
+      <p>Bagian ini adalah contoh format. Ganti dengan testimoni asli klien Anda sebelum website diterbitkan.</p>
+    </div>
+    <div class="testi-grid stagger">
+      <article class="testi-card reveal">
+        <span class="testi-badge">Contoh — ganti dengan testimoni asli</span>
+        <!-- GANTI: testimoni asli klien pertama (dengan izin klien) -->
+        <blockquote>"[Contoh teks] Prosesnya jelas dari awal, ada pratinjau sebelum tayang, dan website selesai sesuai jadwal yang dijanjikan."</blockquote>
+        <div class="testi-siapa">
+          <span class="testi-ava">A</span>
+          <div><strong>[Nama Klien]</strong><span>[Jabatan, Nama Usaha]</span></div>
+        </div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="testi-badge">Contoh — ganti dengan testimoni asli</span>
+        <!-- GANTI: testimoni asli klien kedua (dengan izin klien) -->
+        <blockquote>"[Contoh teks] Yang paling membantu adalah panduannya — saya yang awam tetap bisa mengganti harga dan foto sendiri."</blockquote>
+        <div class="testi-siapa">
+          <span class="testi-ava">B</span>
+          <div><strong>[Nama Klien]</strong><span>[Jabatan, Nama Usaha]</span></div>
+        </div>
+      </article>
+      <article class="testi-card reveal">
+        <span class="testi-badge">Contoh — ganti dengan testimoni asli</span>
+        <!-- GANTI: testimoni asli klien ketiga (dengan izin klien) -->
+        <blockquote>"[Contoh teks] Harga dan isi paketnya persis seperti di halaman ini, tidak ada tambahan biaya di tengah jalan."</blockquote>
+        <div class="testi-siapa">
+          <span class="testi-ava">C</span>
+          <div><strong>[Nama Klien]</strong><span>[Jabatan, Nama Usaha]</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ / PERTANYAAN YANG SERING DIAJUKAN
+     GANTI: pertanyaan dan jawaban sesuai kebijakan jasa Anda.
+     Untuk menambah pertanyaan, salin satu blok <details class="faq-item">.
+     ============================================================ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center">FAQ</span>
+      <h2>Yang sering ditanyakan.</h2>
+    </div>
+    <div class="faq-list stagger">
+      <details class="faq-item reveal">
+        <summary>Berapa lama pengerjaannya?</summary>
+        <div class="isi">Landing page umumnya 7 hari kerja dan company profile 10–14 hari kerja, dihitung sejak materi (logo, foto, teks) kami terima lengkap. Keterlambatan pengiriman materi akan menggeser jadwal tayang.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apa saja yang perlu saya siapkan?</summary>
+        <div class="isi">Cukup logo (bila ada), foto produk/usaha, dan keterangan singkat tentang bisnis Anda. Belum punya teks profil? Kami bantu susun dari wawancara singkat lewat WhatsApp, tanpa biaya tambahan.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Apakah saya bisa mengedit website sendiri?</summary>
+        <div class="isi">Bisa. Setiap proyek dilengkapi panduan pengelolaan dan satu sesi tanya jawab setelah serah terima. Untuk perubahan besar (halaman baru, fitur baru), tersedia paket perawatan atau penawaran terpisah.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Domain dan hosting bagaimana?</summary>
+        <div class="isi">Domain dan hosting kami daftarkan atas nama Anda, bukan atas nama kami, supaya kepemilikannya jelas. Biayanya dibayar langsung ke penyedia (umumnya mulai sekitar Rp300 ribu per tahun) — kami hanya membantu prosesnya.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Bagaimana sistem pembayarannya?</summary>
+        <div class="isi">DP 50% untuk memulai pengerjaan, pelunasan setelah website tayang dan Anda setujui. Untuk pemesanan lewat marketplace, pembayaran mengikuti sistem rekening bersama (escrow) marketplace tersebut.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Kalau ada kerusakan setelah serah terima?</summary>
+        <div class="isi">Setiap paket termasuk garansi perbaikan bug selama 30 hari. Di luar masa itu, tersedia paket perawatan bulanan atau perbaikan per kejadian dengan biaya yang disepakati di depan.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     AJAKAN PENUTUP / KONTAK
+     GANTI: judul ajakan dan nomor WhatsApp pada tombol.
+     ============================================================ -->
+<section id="kontak" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <!-- GANTI: judul dan kalimat ajakan penutup -->
+      <h2>Ceritakan bisnis Anda, kami dengarkan dulu.</h2>
+      <p>Konsultasi tidak dipungut biaya dan tidak ada kewajiban memesan. Bila kebutuhan Anda ternyata cukup dengan paket terkecil, kami akan bilang begitu.</p>
+      <!-- GANTI: nomor WhatsApp (628xxxxxxxxxx) -->
+      <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Nusa%20Studio%2C%20saya%20mau%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener">Mulai Konsultasi via WhatsApp</a>
+      <!-- GANTI: alamat email kontak -->
+      <span class="kecil">Atau kirim email ke halo@nusastudio.id — dibalas maksimal 1 hari kerja.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     GANTI: nama bisnis, keterangan singkat, dan tahun hak cipta.
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-name" style="font-size:1.25rem">Nusa Studio</span>
+        <p>Jasa pembuatan website untuk UMKM dan bisnis lokal. Berbasis di Jakarta, melayani seluruh Indonesia secara daring.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#harga">Paket Harga</a></li>
+        <li><a href="#portofolio">Portofolio</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <ul class="footer-links">
+        <!-- GANTI: tautan media sosial bisnis Anda -->
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:halo@nusastudio.id">Email</a></li>
+      </ul>
+    </div>
+    <div class="copyright">
+      <!-- GANTI: nama pemilik dan tahun -->
+      <span>© 2026 Nusa Studio. Seluruh hak cipta dilindungi.</span>
+      <span>Template oleh Steady Badger Studio</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navigasi seluler: tombol hamburger membuka/menutup daftar tautan.
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function () {
+    var buka = navLinks.classList.toggle('buka');
+    navToggle.setAttribute('aria-expanded', buka ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') navLinks.classList.remove('buka');
+  });
+
+  // Stagger: jeda bertingkat (maks. 450 mdtk) untuk elemen .reveal dalam satu grup.
+  document.querySelectorAll('.stagger').forEach(function (grup) {
+    var urutan = 0;
+    Array.prototype.forEach.call(grup.children, function (anak) {
+      if (anak.classList.contains('reveal')) {
+        anak.style.setProperty('--d', Math.min(urutan * 75, 450) + 'ms');
+        urutan++;
+      }
+    });
+  });
+
+  // Animasi masuk halus saat bagian halaman terlihat di layar.
+  var pengamat = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('tampak');
+        pengamat.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px 20% 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { pengamat.observe(el); });
+
+  // Pengaman terakhir: konten tidak boleh tertahan tak terlihat —
+  // paksa semua elemen tampil paling lambat 4 detik setelah halaman dimuat.
+  setTimeout(function () {
+    document.querySelectorAll('.reveal:not(.tampak)').forEach(function (el) { el.classList.add('tampak'); });
+  }, 4000);
+</script>
+</body>
+</html>
