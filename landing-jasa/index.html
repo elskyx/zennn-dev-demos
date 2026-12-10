@@ -8,7 +8,7 @@
 <meta name="description" content="Jasa pembuatan website company profile dan toko online untuk UMKM. Paket jelas, harga transparan, pengerjaan 7–14 hari. Konsultasi gratis via WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
      GANTI WARNA: ubah nilai variabel di bawah untuk mengganti
@@ -26,7 +26,8 @@
     --muted:#66738a;
     --line:#e3ded2;
     --radius:18px;
-    --shadow:0 18px 42px rgba(16,29,51,.13);
+    --shadow:0 16px 36px rgba(16,29,51,.10);
+    --ease:cubic-bezier(.22,1,.36,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -34,16 +35,16 @@
     font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.2;color:var(--navy)}
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.2;color:var(--navy);font-weight:600}
   h1,h2,h3{text-wrap:balance}
   p{text-wrap:pretty}
   svg{display:block;max-width:100%}
   a{color:inherit}
   .wrap{width:min(1140px,92%);margin-inline:auto}
   section{padding:88px 0}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-  .eyebrow::before{content:"";width:34px;height:2px;background:var(--accent);border-radius:2px}
-  .section-head{max-width:660px;margin-bottom:46px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--navy);border-radius:2px}
+  .section-head{max-width:660px;margin-bottom:48px}
   .section-head h2{font-size:clamp(1.9rem,4vw,2.55rem);margin:12px 0 12px}
   .section-head p{color:var(--muted)}
 
@@ -51,116 +52,144 @@
   header{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .brand-badge{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem}
-  .brand-name{font-family:"Sora",sans-serif;font-weight:700;font-size:1.22rem;color:var(--navy)}
-  .brand-name small{display:block;font-family:"Inter",sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-  .nav-links{display:flex;gap:30px;align-items:center;list-style:none}
+  .brand-badge{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:600;font-size:1.05rem}
+  .brand-name{font-family:"Sora",sans-serif;font-weight:600;font-size:1.22rem;color:var(--navy)}
+  .brand-name small{display:block;font-family:"Inter",sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.01em;color:var(--muted)}
+  .nav-links{display:flex;gap:32px;align-items:center;list-style:none}
   .nav-links a{text-decoration:none;font-weight:600;font-size:.94rem}
-  .nav-links a:hover{color:var(--accent)}
-  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;border:0;font:inherit;font-weight:700;font-size:.95rem;padding:13px 24px;border-radius:999px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background .3s ease}
+  .nav-links a:hover{color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;border:0;font:inherit;font-weight:600;font-size:.95rem;padding:12px 24px;border-radius:999px;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease)}
   .btn-wa{background:#25d366;color:#12291a}
-  .btn-wa:hover{background:#1fb857;transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,211,102,.35)}
+  .btn-wa:hover{background:#1fb857;box-shadow:0 10px 24px rgba(16,29,51,.16)}
   .btn-solid{background:var(--accent);color:#fff}
-  .btn-solid:hover{background:#a83715;transform:translateY(-2px);box-shadow:0 12px 24px rgba(194,67,31,.32)}
+  .btn-solid:hover{background:#a83715;box-shadow:0 12px 24px rgba(16,29,51,.18)}
   .btn-outline{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
   .btn-outline:hover{background:var(--navy);color:#fff}
   .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
   .nav-toggle span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
 
   /* ---------- Hero ---------- */
-  .hero{padding:76px 0 92px;background:
-    radial-gradient(880px 460px at 88% -10%,rgba(194,67,31,.13),transparent 60%),
-    radial-gradient(680px 480px at -12% 108%,rgba(16,29,51,.08),transparent 55%),var(--paper)}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero{padding:76px 0 92px;overflow:hidden;background:var(--paper)}
+  .hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
   .hero-grid>*{min-width:0}
-  .hero h1{font-size:clamp(2.4rem,5.2vw,3.8rem);font-weight:800;margin:18px 0}
+  .hero h1{font-size:clamp(2.7rem,6.2vw,4.75rem);font-weight:600;line-height:1.06;margin:16px 0}
   .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:54ch;margin-bottom:30px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
-  .hero-points{list-style:none;display:grid;gap:10px}
-  .hero-points li{display:flex;gap:11px;align-items:flex-start;font-size:.96rem}
-  .hero-points .cek{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--paper-2);color:var(--accent);display:grid;place-items:center;font-size:.78rem;font-weight:800;margin-top:2px}
+  .hero p.lead{font-size:1.125rem;color:var(--muted);max-width:54ch;margin-bottom:32px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+  .hero-points{list-style:none;display:grid;gap:12px}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+  .hero-points .cek{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--paper-2);color:var(--accent);display:grid;place-items:center;font-size:.78rem;font-weight:600;margin-top:2px}
   .hero-mock{
-    background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;
+    position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:-28px 36px 64px rgba(16,29,51,.20);
+    transform:rotateY(-9deg) rotateX(2deg);transform-style:preserve-3d;
+    transition:transform .5s var(--ease),box-shadow .5s var(--ease);
   }
-  .mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .hero-mock:hover{transform:rotateY(-4deg) rotateX(1deg);box-shadow:-18px 26px 48px rgba(16,29,51,.16)}
+  /* Kartu harga melayang di sisi mockup — pola floating card
+     pada shot portofolio Dribbble, dibangun ulang. Isinya fakta
+     paket yang sama dengan tabel harga di bawah. */
+  .mock-float{
+    position:absolute;z-index:3;left:-30px;bottom:52px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 22px 44px rgba(16,29,51,.20);padding:16px 20px;
+  }
+  .mock-float span{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:2px}
+  .mock-float strong{font-family:"Sora",sans-serif;font-weight:600;font-size:1.35rem;color:var(--navy);font-variant-numeric:tabular-nums}
+  .mock-float strong small{font-size:.82rem;font-weight:600;color:var(--muted)}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
   .mock-bar i{width:11px;height:11px;border-radius:50%;background:#d8d2c4}
   .mock-bar i:first-child{background:#c2431f}
-  .mock-bar span{margin-left:8px;font-size:.78rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
-  .mock-body{padding:26px}
+  .mock-bar span{margin-left:8px;font-size:.78rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .mock-body{padding:24px}
   .mock-body .garis{height:12px;border-radius:6px;background:var(--paper-2);margin-bottom:12px}
   .mock-body .garis.judul{height:22px;width:72%;background:var(--navy);opacity:.88}
   .mock-body .garis.pendek{width:46%}
-  .mock-body .tombol{display:inline-block;margin-top:6px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;padding:9px 18px;border-radius:999px}
-  .mock-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-  .mock-cards div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
-  .mock-cards b{display:block;font-family:"Sora",sans-serif;font-size:.86rem;color:var(--navy);margin-bottom:5px}
+  .mock-body .tombol{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:600;padding:8px 20px;border-radius:999px}
+  .mock-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+  .mock-cards div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+  .mock-cards b{display:block;font-family:"Sora",sans-serif;font-weight:600;font-size:.86rem;color:var(--navy);margin-bottom:4px}
   .mock-cards span{font-size:.76rem;color:var(--muted);line-height:1.45;display:block}
   .hero-note{margin-top:16px;font-size:.85rem;color:var(--muted);text-align:center}
 
   /* ---------- Layanan ---------- */
   .layanan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .layanan-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease}
-  .layanan-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .layanan-ikon{width:52px;height:52px;border-radius:15px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:18px}
-  .layanan-card h3{font-size:1.18rem;margin-bottom:9px}
+  .layanan-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;transition:box-shadow .18s var(--ease),border-color .18s var(--ease)}
+  .layanan-card:hover{box-shadow:var(--shadow)}
+  .layanan-ikon{width:52px;height:52px;border-radius:14px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:20px;color:var(--accent)}
+  .layanan-card h3{font-size:1.18rem;margin-bottom:8px}
   .layanan-card p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
   .layanan-card ul{list-style:none;display:grid;gap:8px;font-size:.9rem}
-  .layanan-card ul li{display:flex;gap:9px}
-  .layanan-card ul li::before{content:"—";color:var(--accent);font-weight:700}
+  .layanan-card ul li{display:flex;gap:8px}
+  .layanan-card ul li::before{content:"—";color:var(--muted);font-weight:600}
 
   /* ---------- Cara kerja ---------- */
   #proses{background:var(--paper-2)}
   .proses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:langkah}
-  .proses-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
-  .proses-item .nomor{font-family:"Sora",sans-serif;font-weight:800;font-size:1.9rem;color:var(--accent);display:block;margin-bottom:10px}
+  .proses-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+  .proses-item .nomor{font-family:"Sora",sans-serif;font-weight:600;font-size:1.9rem;color:var(--navy);display:block;margin-bottom:12px}
   .proses-item h3{font-size:1.05rem;margin-bottom:7px}
   .proses-item p{font-size:.9rem;color:var(--muted)}
 
   /* ---------- Harga ---------- */
   .harga-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-  .paket{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+  .paket{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column}
   .paket.unggulan{background:var(--navy);color:#dbe3f0;border-color:var(--navy);box-shadow:var(--shadow)}
-  .paket .label{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .paket .label{font-size:.76rem;font-weight:600;letter-spacing:.01em;color:var(--muted)}
   .paket.unggulan .label{color:var(--accent-soft)}
   .paket h3{font-size:1.3rem;margin:8px 0 4px}
   .paket.unggulan h3{color:#fff}
-  .paket .harga{font-family:"Sora",sans-serif;font-size:2rem;font-weight:800;color:var(--navy);margin:12px 0 4px}
+  .paket .harga{font-family:"Sora",sans-serif;font-size:2rem;font-weight:600;color:var(--navy);margin:12px 0 4px;font-variant-numeric:tabular-nums}
   .paket.unggulan .harga{color:#fff}
   .paket .harga small{font-size:.85rem;font-weight:600;color:var(--muted)}
   .paket.unggulan .harga small{color:#a9b7cf}
   .paket .untuk{font-size:.9rem;color:var(--muted);margin-bottom:20px}
   .paket.unggulan .untuk{color:#a9b7cf}
-  .paket ul{list-style:none;display:grid;gap:10px;font-size:.92rem;margin-bottom:28px}
+  .paket ul{list-style:none;display:grid;gap:8px;font-size:.92rem;margin-bottom:28px}
   .paket ul li{display:flex;gap:10px;align-items:flex-start}
-  .paket ul li::before{content:"✓";color:var(--accent);font-weight:800}
+  .paket ul li::before{content:"✓";color:var(--navy);font-weight:600}
+  .paket.unggulan ul li::before{color:var(--accent-soft)}
   .paket ul li.tidak{color:var(--muted);opacity:.75}
   .paket ul li.tidak::before{content:"–";color:var(--muted)}
   .paket .btn{margin-top:auto;justify-content:center}
   .paket.unggulan .btn-outline{border-color:#fff;color:#fff}
   .paket.unggulan .btn-outline:hover{background:#fff;color:var(--navy)}
-  .harga-note{margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem}
+  .harga-note{margin-top:24px;text-align:center;color:var(--muted);font-size:.92rem}
 
   /* ---------- Portofolio ---------- */
-  #portofolio{background:var(--navy);color:#dbe3f0}
+  #portofolio{background:var(--navy);color:#dbe3f0;position:relative;overflow:hidden;padding:104px 0}
+  #portofolio .wrap{position:relative;z-index:1}
+  /* Wordmark outline raksasa di belakang section navy — pola
+     dark-luxury wordmark, digambar ulang sangat redup. */
+  .wordmark-navy{
+    position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:0;pointer-events:none;
+    font-family:"Sora",sans-serif;font-weight:600;font-size:clamp(5.5rem,15.5vw,13.5rem);line-height:1;white-space:nowrap;
+    color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);
+  }
   #portofolio h2{color:#fff}
+  #portofolio .eyebrow{color:#a9b7cf}
+  #portofolio .eyebrow::before{background:var(--accent-soft)}
+  /* Strip statistik raksasa — semua angka adalah fakta yang
+     sudah tertulis di halaman ini (proses, paket, FAQ). */
+  .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;border-top:1px solid rgba(255,255,255,.14);padding-top:44px}
+  .stat strong{display:block;font-family:"Sora",sans-serif;font-weight:600;font-size:clamp(2.6rem,5vw,3.9rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+  .stat span{display:block;margin-top:8px;font-size:.92rem;color:#a9b7cf}
   #portofolio .section-head p{color:#a9b7cf}
   .porto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .porto-item{background:var(--navy-2);border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden}
+  .porto-item{background:var(--navy-2);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
   .porto-art{aspect-ratio:16/10;position:relative}
   .porto-art svg{position:absolute;inset:0;width:100%;height:100%}
-  .porto-body{padding:22px}
-  .porto-body h3{color:#fff;font-size:1.08rem;margin-bottom:6px}
+  .porto-body{padding:24px}
+  .porto-body h3{color:#fff;font-size:1.08rem;margin-bottom:8px}
   .porto-body p{font-size:.9rem;color:#a9b7cf}
-  .porto-jenis{display:inline-block;margin-bottom:10px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft)}
+  .porto-jenis{display:inline-block;margin-bottom:12px;font-size:.74rem;font-weight:600;letter-spacing:.01em;color:var(--accent-soft)}
 
   /* ---------- Testimoni ---------- */
   .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .testi-card{background:#fff;border:1px dashed var(--accent);border-radius:22px;padding:28px;position:relative}
-  .testi-badge{position:absolute;top:-13px;left:24px;background:var(--accent);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+  .testi-card{background:#fff;border:1px dashed var(--line);border-radius:20px;padding:28px;position:relative}
+  .testi-badge{position:absolute;top:-12px;left:24px;background:var(--paper-2);color:var(--ink);font-size:.74rem;font-weight:600;letter-spacing:.01em;padding:4px 12px;border-radius:999px}
   .testi-card blockquote{font-size:.97rem;color:var(--ink);margin:8px 0 16px}
   .testi-siapa{display:flex;align-items:center;gap:12px}
-  .testi-ava{width:42px;height:42px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:700;color:var(--navy)}
+  .testi-ava{width:42px;height:42px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:600;color:var(--navy)}
   .testi-siapa strong{display:block;font-size:.92rem;color:var(--navy)}
   .testi-siapa span{font-size:.82rem;color:var(--muted)}
 
@@ -168,58 +197,70 @@
   #faq{background:var(--paper-2)}
   .faq-list{max-width:780px;margin-inline:auto;display:grid;gap:12px}
   .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .faq-item summary{cursor:pointer;padding:19px 22px;font-weight:700;font-family:"Sora",sans-serif;font-size:.99rem;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .faq-item summary{cursor:pointer;padding:20px 24px;font-weight:600;font-family:"Sora",sans-serif;font-size:.99rem;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
   .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";font-size:1.3rem;color:var(--accent);font-weight:800;line-height:1}
+  .faq-item summary::after{content:"+";font-size:1.3rem;color:var(--navy);font-weight:600;line-height:1}
   .faq-item[open ] summary::after{content:"–"}
-  .faq-item .isi{padding:0 22px 20px;color:var(--muted);font-size:.94rem}
+  .faq-item .isi{padding:0 24px 20px;color:var(--muted);font-size:.94rem}
 
   /* ---------- CTA penutup ---------- */
-  .cta-box{background:var(--navy);border-radius:28px;padding:56px 40px;text-align:center;color:#dbe3f0;position:relative;overflow:hidden}
-  .cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 260px at 50% -20%,rgba(194,67,31,.35),transparent 65%)}
-  .cta-box h2{color:#fff;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:14px;position:relative}
+  .cta-box{background:var(--navy);border-radius:24px;padding:56px 40px;text-align:center;color:#dbe3f0;position:relative;overflow:hidden}
+  .cta-box h2{color:#fff;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:16px;position:relative}
   .cta-box p{max-width:56ch;margin:0 auto 28px;color:#a9b7cf;position:relative}
   .cta-box .btn{position:relative}
   .cta-box .kecil{display:block;margin-top:18px;font-size:.85rem;color:#a9b7cf;position:relative}
 
   /* ---------- Footer ---------- */
-  footer{padding:46px 0 32px;border-top:1px solid var(--line)}
+  footer{padding:48px 0 32px;border-top:1px solid var(--line)}
   .footer-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:28px}
   footer p{font-size:.9rem;color:var(--muted);max-width:38ch}
   .footer-links{list-style:none;display:grid;gap:9px}
   .footer-links a{text-decoration:none;font-size:.92rem;display:inline-block;padding:8px 0}
-  .footer-links a:hover{color:var(--accent)}
+  .footer-links a:hover{color:var(--navy)}
   .copyright{border-top:1px solid var(--line);padding-top:20px;font-size:.83rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+  /* Tekstur grain sangat halus di seluruh halaman (dibuat sendiri
+     dengan SVG noise, terinspirasi pola grain dari Grainient) */
+  body::after{content:"";position:fixed;inset:0;z-index:1200;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* Visual hero: gumpalan gradasi lembut di belakang mockup dan kartu
+     rounded — pola shot jasa lokal yang populer di Dribbble. Dijaga
+     sangat redup agar chrome tetap tenang dan mockup yang berbicara. */
+  .hero-visual{position:relative;perspective:1200px}
+  .hero-visual .blob{position:absolute;z-index:0;border-radius:58% 42% 55% 45%/55% 48% 52% 45%}
+  .hero-visual .blob-a{width:320px;height:320px;top:-52px;right:-34px;background:radial-gradient(circle at 35% 35%,rgba(255,181,157,.5),rgba(255,181,157,0) 70%)}
+  .hero-visual .blob-b{width:280px;height:280px;bottom:-38px;left:-40px;background:radial-gradient(circle at 60% 60%,rgba(16,29,51,.12),rgba(16,29,51,0) 70%)}
+  .mock-hero-img{width:100%;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;background:var(--paper)}
+
   /* ---------- Gerak & mikrointeraksi (standar toolkit Zennn Dev) ---------- */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d,0ms)}
   .reveal.tampak{opacity:1;transform:none}
+  .btn-wa:hover,.btn-solid:hover,.btn-outline:hover{transform:translateY(-1px)}
   .btn:active{transform:scale(.97)}
-  .layanan-ikon{transition:transform .25s ease-out}
-  .layanan-card:hover .layanan-ikon{transform:scale(1.07) rotate(-3deg)}
-  .paket{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
-  .paket:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-  .paket.unggulan:hover{box-shadow:0 26px 50px rgba(16,29,51,.30)}
-  .proses-item{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
-  .proses-item:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,29,51,.10)}
-  .porto-item{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
-  .porto-item:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.30)}
-  .porto-art svg{transition:transform .5s ease-out}
-  .porto-item:hover .porto-art svg{transform:scale(1.06)}
-  .testi-card{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease-out}
-  .testi-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,29,51,.10)}
-  .faq-item summary{transition:background .2s ease-out}
+  .paket{transition:box-shadow .18s var(--ease)}
+  .paket:hover{box-shadow:var(--shadow)}
+  .paket.unggulan:hover{box-shadow:0 24px 48px rgba(16,29,51,.22)}
+  .proses-item{transition:box-shadow .18s var(--ease)}
+  .proses-item:hover{box-shadow:0 14px 30px rgba(16,29,51,.10)}
+  .porto-item{transition:box-shadow .18s var(--ease)}
+  .porto-item:hover{box-shadow:0 18px 36px rgba(0,0,0,.30)}
+  .testi-card{transition:box-shadow .18s var(--ease)}
+  .testi-card:hover{box-shadow:0 14px 30px rgba(16,29,51,.10)}
+  .faq-item summary{transition:background-color .15s var(--ease)}
   .faq-item summary:hover{background:var(--paper-2)}
-  /* Hero: teks masuk berurutan, mockup melayang halus */
-  .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-points{animation:heroUp .55s ease-out both}
-  .hero h1{animation-delay:.07s}
-  .hero p.lead{animation-delay:.14s}
-  .hero-cta{animation-delay:.21s}
-  .hero-points{animation-delay:.28s}
-  .hero-mock{animation:heroIn .6s ease-out .1s both,floaty 7s ease-in-out 1.2s infinite alternate}
-  @keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-  @keyframes heroIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
-  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+  a:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* Hero: teks masuk berurutan, satu easing untuk semua gerak.
+     Seluruh visual (blob + mockup miring + kartu melayang) naik
+     sebagai satu kesatuan; kemiringan mockup sendiri statis. */
+  .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-points{animation:heroUp .5s var(--ease) both}
+  .hero h1{animation-delay:.06s}
+  .hero p.lead{animation-delay:.12s}
+  .hero-cta{animation-delay:.18s}
+  .hero-points{animation-delay:.24s}
+  .hero-visual{animation:heroIn .5s var(--ease) .08s both}
+  .mock-float{animation:heroUp .5s var(--ease) .34s both}
+  @keyframes heroUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
   /* Strip layanan berjalan */
   .marquee{background:var(--navy);color:#fff;overflow:hidden;padding:11px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   .marquee-track{display:flex;width:max-content;animation:marquee 45s linear infinite}
@@ -231,13 +272,16 @@
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
     .nav-links.buka{animation:none}
-    .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-points,.hero-mock,.marquee-track{animation:none}
+    .hero .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-points,.hero-visual,.mock-float,.marquee-track{animation:none}
+    .hero-mock{transition:none}
     html{scroll-behavior:auto}
   }
 
   /* ---------- Responsif ---------- */
   @media (max-width:980px){
     .hero-grid{grid-template-columns:1fr}
+    .mock-float{left:-6px}
+    .stats-strip{grid-template-columns:1fr 1fr}
     .layanan-grid,.harga-grid,.porto-grid,.testi-grid{grid-template-columns:1fr 1fr}
     .proses-grid{grid-template-columns:1fr 1fr}
   }
@@ -252,6 +296,10 @@
     .nav-toggle{display:block}
     .nav .btn{display:none}
     .mock-cards{grid-template-columns:1fr}
+    .mock-float{left:8px;bottom:58px;padding:12px 16px}
+    .mock-float strong{font-size:1.12rem}
+    .hero-mock{transform:rotateY(-5deg) rotateX(1deg)}
+    #portofolio{padding:72px 0}
     .cta-box{padding:44px 24px}
   }
 </style>
@@ -298,7 +346,7 @@
     <div>
       <span class="eyebrow">Untuk UMKM &amp; Bisnis Lokal</span>
       <!-- GANTI: judul utama hero -->
-      <h1>Website rapi untuk bisnis yang ingin <em>naik kelas.</em></h1>
+      <h1>Website rapi untuk bisnis yang ingin <em>naik kelas</em></h1>
       <!-- GANTI: paragraf pembuka -->
       <p class="lead">Kami membuat website company profile dan toko online yang cepat dibuka, enak dibaca di HP, dan mudah Anda kelola sendiri. Harga dan isi paket jelas sejak awal — tanpa biaya siluman.</p>
       <div class="hero-cta">
@@ -312,10 +360,13 @@
         <li><span class="cek">✓</span><span><strong>Garansi revisi</strong> sesuai paket, plus perbaikan bug 30 hari.</span></li>
       </ul>
     </div>
-    <div>
+    <div class="hero-visual">
+      <div class="blob blob-a" aria-hidden="true"></div>
+      <div class="blob blob-b" aria-hidden="true"></div>
       <div class="hero-mock" aria-hidden="true">
         <div class="mock-bar"><i></i><i></i><i></i><span>website-bisnis-anda.com</span></div>
         <div class="mock-body">
+          <img class="mock-hero-img" src="assets/hero-mockup.png" alt="">
           <!-- GANTI: contoh teks pada ilustrasi mockup (opsional) -->
           <div class="garis judul"></div>
           <div class="garis"></div>
@@ -327,6 +378,11 @@
             <div><b>Peta &amp; Kontak</b><span>Alamat, jam buka, dan WhatsApp.</span></div>
           </div>
         </div>
+      </div>
+      <!-- Kartu melayang: harga paket unggulan (sama dengan tabel harga) -->
+      <div class="mock-float" aria-hidden="true">
+        <span>Paket Company Profile</span>
+        <strong>Rp1,49 jt<small> /proyek</small></strong>
       </div>
       <p class="hero-note">Ilustrasi tampilan — hasil akhir menyesuaikan brand dan materi bisnis Anda.</p>
     </div>
@@ -357,13 +413,13 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Layanan Kami</span>
-      <h2>Tiga layanan, satu tujuan: bisnis Anda mudah ditemukan.</h2>
+      <h2>Tiga layanan, satu tujuan: bisnis Anda mudah ditemukan</h2>
       <p>Pilih sesuai kebutuhan. Semua paket sudah termasuk desain responsif dan pengaturan dasar agar website mudah ditemukan di Google.</p>
     </div>
     <div class="layanan-grid stagger">
       <article class="layanan-card reveal">
         <div class="layanan-ikon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M7 21h10"/><circle cx="9" cy="13.2" r="1.1"/><path d="M6.4 16.4l1.8-1.8 1.6 1.6 2.2-2.4 2.6 2.6"/></svg>
         </div>
         <!-- GANTI: layanan pertama -->
         <h3>Website Company Profile</h3>
@@ -376,7 +432,7 @@
       </article>
       <article class="layanan-card reveal">
         <div class="layanan-ikon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/><circle cx="12" cy="14.8" r="1.05" fill="currentColor" stroke="none"/></svg>
         </div>
         <!-- GANTI: layanan kedua -->
         <h3>Toko Online</h3>
@@ -389,7 +445,7 @@
       </article>
       <article class="layanan-card reveal">
         <div class="layanan-ikon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e4572e" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 4.2l5 5L10.2 18.8l-5.4 1.4 1.4-5.4z"/><path d="M13.2 5.8l5 5"/><path d="M3.5 21.5H12"/></svg>
         </div>
         <!-- GANTI: layanan ketiga -->
         <h3>Redesain &amp; Perawatan</h3>
@@ -412,7 +468,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Cara Kerja</span>
-      <h2>Empat langkah, tanpa drama.</h2>
+      <h2>Empat langkah, tanpa drama</h2>
     </div>
     <div class="proses-grid stagger">
       <div class="proses-item reveal"><span class="nomor">01</span><h3>Konsultasi</h3><p>Ceritakan bisnis dan kebutuhan Anda lewat WhatsApp. Kami balas dengan rekomendasi paket, bukan paksaan.</p></div>
@@ -434,7 +490,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Paket Harga</span>
-      <h2>Harga jelas sejak awal.</h2>
+      <h2>Harga jelas sejak awal</h2>
       <p>Sekali bayar untuk pembuatan. Biaya tahunan hanya domain dan hosting milik Anda sendiri — kami bantu prosesnya, tanpa mark-up.</p>
     </div>
     <div class="harga-grid stagger">
@@ -506,10 +562,11 @@
      Anda kerjakan.
      ============================================================ -->
 <section id="portofolio">
+  <div class="wordmark-navy" aria-hidden="true">Nusa Studio</div>
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Portofolio</span>
-      <h2>Contoh pekerjaan terakhir.</h2>
+      <h2>Contoh pekerjaan terakhir</h2>
       <p>Tiga contoh tampilan dari proyek yang pernah kami kerjakan. Nama klien disamarkan atas permintaan mereka; detail lengkap bisa kami ceritakan saat konsultasi.</p>
     </div>
     <div class="porto-grid stagger">
@@ -547,6 +604,14 @@
         </div>
       </article>
     </div>
+    <!-- Strip statistik: angka-angkanya fakta dari halaman ini
+         (waktu pengerjaan, isi paket unggulan, garansi, skema DP) -->
+    <div class="stats-strip stagger">
+      <div class="stat reveal"><strong>7–14</strong><span>hari pengerjaan sejak materi lengkap</span></div>
+      <div class="stat reveal"><strong>6</strong><span>halaman pada paket Company Profile</span></div>
+      <div class="stat reveal"><strong>30</strong><span>hari garansi perbaikan bug</span></div>
+      <div class="stat reveal"><strong>50%</strong><span>DP untuk memulai pengerjaan</span></div>
+    </div>
   </div>
 </section>
 
@@ -563,7 +628,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Testimoni</span>
-      <h2>Kata mereka yang pernah bekerja sama.</h2>
+      <h2>Kata mereka yang pernah bekerja sama</h2>
       <p>Bagian ini adalah contoh format. Ganti dengan testimoni asli klien Anda sebelum website diterbitkan.</p>
     </div>
     <div class="testi-grid stagger">
@@ -607,7 +672,7 @@
   <div class="wrap">
     <div class="section-head reveal" style="margin-inline:auto;text-align:center">
       <span class="eyebrow" style="justify-content:center">FAQ</span>
-      <h2>Yang sering ditanyakan.</h2>
+      <h2>Yang sering ditanyakan</h2>
     </div>
     <div class="faq-list stagger">
       <details class="faq-item reveal">
@@ -646,7 +711,7 @@
   <div class="wrap">
     <div class="cta-box reveal">
       <!-- GANTI: judul dan kalimat ajakan penutup -->
-      <h2>Ceritakan bisnis Anda, kami dengarkan dulu.</h2>
+      <h2>Ceritakan bisnis Anda, kami dengarkan dulu</h2>
       <p>Konsultasi tidak dipungut biaya dan tidak ada kewajiban memesan. Bila kebutuhan Anda ternyata cukup dengan paket terkecil, kami akan bilang begitu.</p>
       <!-- GANTI: nomor WhatsApp (628xxxxxxxxxx) -->
       <a class="btn btn-wa" href="https://wa.me/6281234567890?text=Halo%20Nusa%20Studio%2C%20saya%20mau%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener">Mulai Konsultasi via WhatsApp</a>
@@ -700,12 +765,12 @@
     if (e.target.tagName === 'A') navLinks.classList.remove('buka');
   });
 
-  // Stagger: jeda bertingkat (maks. 450 mdtk) untuk elemen .reveal dalam satu grup.
+  // Stagger: jeda bertingkat (maks. 300 mdtk) untuk elemen .reveal dalam satu grup.
   document.querySelectorAll('.stagger').forEach(function (grup) {
     var urutan = 0;
     Array.prototype.forEach.call(grup.children, function (anak) {
       if (anak.classList.contains('reveal')) {
-        anak.style.setProperty('--d', Math.min(urutan * 75, 450) + 'ms');
+        anak.style.setProperty('--d', Math.min(urutan * 70, 350) + 'ms');
         urutan++;
       }
     });
