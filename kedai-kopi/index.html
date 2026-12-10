@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- GANTI: judul tab browser dan deskripsi untuk mesin pencari -->
 <title>Kopi Senja — Kedai Kopi &amp; Ruang Santai</title>
 <meta name="description" content="Kedai kopi dengan biji pilihan dari petani lokal, diseduh manual setiap hari. Lihat menu, jam buka, dan pesan lewat WhatsApp.">
@@ -83,8 +84,8 @@
   .btn-solid:hover{background:var(--espresso-2)}
   .btn-outline{border:1.5px solid var(--espresso);color:var(--espresso);background:transparent}
   .btn-outline:hover{background:var(--espresso);color:var(--cream)}
-  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
-  .nav-toggle span{display:block;width:24px;height:2px;background:var(--espresso);margin:5px 0;border-radius:2px}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:10px;min-width:44px;min-height:44px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--espresso);margin:5px auto;border-radius:2px}
 
   /* ---------- Hero: full-bleed sinematik ----------
      Foto memenuhi seluruh hero; teks duduk di atas overlay
@@ -150,10 +151,10 @@
   }
   .menu-tab:hover{border-color:var(--caramel-soft)}
   .menu-tab.active{background:var(--caramel);border-color:var(--caramel);color:#241207}
-  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .menu-item{
     background:rgba(250,245,238,.05);border:1px solid rgba(250,245,238,.12);border-radius:16px;
-    padding:28px;display:flex;gap:16px;align-items:flex-start;transition:border-color .18s var(--ease),background-color .18s var(--ease),box-shadow .18s var(--ease);
+    padding:28px;display:flex;gap:16px;align-items:flex-start;min-width:0;transition:border-color .18s var(--ease),background-color .18s var(--ease),box-shadow .18s var(--ease);
   }
   .menu-item:hover{border-color:rgba(232,180,120,.5);background:rgba(250,245,238,.08);box-shadow:0 14px 28px rgba(0,0,0,.28)}
   .menu-item[hidden]{display:none}
@@ -161,8 +162,8 @@
   .menu-thumb svg{position:absolute;inset:0;width:100%;height:100%}
   .menu-body{flex:1;min-width:0}
   .menu-row{display:flex;align-items:baseline;gap:10px}
-  .menu-row h3{color:var(--cream);font-size:1.22rem}
-  .menu-row .dots{flex:1;border-bottom:2px dotted rgba(250,245,238,.3);transform:translateY(-5px)}
+  .menu-row h3{color:var(--cream);font-size:1.22rem;min-width:0;overflow-wrap:break-word}
+  .menu-row .dots{flex:1;min-width:12px;border-bottom:2px dotted rgba(250,245,238,.3);transform:translateY(-5px)}
   .menu-row .harga{font-family:"Fraunces",serif;font-weight:600;font-size:1.4rem;color:var(--caramel-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
   .menu-body p{font-size:.9rem;color:#c9b6a4;margin-top:4px}
   .tag{display:inline-block;margin-top:8px;font-size:.75rem;font-weight:600;letter-spacing:.01em;color:#241207;background:var(--caramel-soft);padding:4px 10px;border-radius:999px}
@@ -261,7 +262,11 @@
     .hero-card{margin-top:32px}
     #menu{padding:72px 0}
     .gallery-grid{grid-auto-rows:150px;gap:10px}
-    .menu-grid{grid-template-columns:1fr}
+    .menu-grid{grid-template-columns:minmax(0,1fr)}
+    .menu-item{padding:20px;gap:12px}
+    .menu-thumb{flex:0 0 56px;width:56px;height:56px}
+    .menu-row h3{font-size:1.08rem}
+    .menu-row .harga{font-size:1.15rem}
     .nav-links{
       display:none;position:absolute;top:100%;left:0;right:0;background:#fff;z-index:60;
       flex-direction:column;align-items:flex-start;padding:14px 6% 18px;gap:6px;
@@ -675,20 +680,43 @@
   // Navigasi seluler: tombol hamburger membuka/menutup daftar tautan.
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', function () {
-    var buka = navLinks.classList.toggle('buka');
+  function aturNav(buka) {
+    navLinks.classList.toggle('buka', buka);
     navToggle.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', buka ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+  }
+  navToggle.addEventListener('click', function () {
+    aturNav(!navLinks.classList.contains('buka'));
   });
   navLinks.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') navLinks.classList.remove('buka');
+    if (e.target.tagName === 'A') aturNav(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navLinks.classList.contains('buka')) {
+      aturNav(false);
+      navToggle.focus();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 680 && navLinks.classList.contains('buka')) aturNav(false);
   });
 
   // Tab kategori menu: tampilkan hanya menu dari kategori yang dipilih.
   var tabs = document.querySelectorAll('.menu-tab');
   var items = document.querySelectorAll('.menu-item');
-  tabs.forEach(function (tab) {
+  tabs.forEach(function (tab, idx) {
+    tab.setAttribute('tabindex', tab.classList.contains('active') ? '0' : '-1');
+    tab.addEventListener('keydown', function (e) {
+      var tujuan = null;
+      if (e.key === 'ArrowRight') tujuan = tabs[(idx + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') tujuan = tabs[(idx - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') tujuan = tabs[0];
+      if (e.key === 'End') tujuan = tabs[tabs.length - 1];
+      if (tujuan) { e.preventDefault(); tujuan.focus(); tujuan.click(); }
+    });
     tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); t.setAttribute('tabindex', '-1'); });
+      tab.setAttribute('tabindex', '0');
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
       var kat = tab.getAttribute('data-tab');

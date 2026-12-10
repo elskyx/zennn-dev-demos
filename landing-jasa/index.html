@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- GANTI: judul tab browser dan deskripsi untuk mesin pencari -->
 <title>Nusa Studio — Jasa Pembuatan Website untuk UMKM</title>
 <meta name="description" content="Jasa pembuatan website company profile dan toko online untuk UMKM. Paket jelas, harga transparan, pengerjaan 7–14 hari. Konsultasi gratis via WhatsApp.">
@@ -65,8 +66,8 @@
   .btn-solid:hover{background:#a83715;box-shadow:0 12px 24px rgba(16,29,51,.18)}
   .btn-outline{border:1.5px solid var(--navy);color:var(--navy);background:transparent}
   .btn-outline:hover{background:var(--navy);color:#fff}
-  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
-  .nav-toggle span{display:block;width:24px;height:2px;background:var(--navy);margin:5px 0;border-radius:2px}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:10px;min-width:44px;min-height:44px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--navy);margin:5px auto;border-radius:2px}
 
   /* ---------- Hero ---------- */
   .hero{padding:76px 0 92px;overflow:hidden;background:var(--paper)}
@@ -148,8 +149,10 @@
   .paket ul li{display:flex;gap:10px;align-items:flex-start}
   .paket ul li::before{content:"✓";color:var(--navy);font-weight:600}
   .paket.unggulan ul li::before{color:var(--accent-soft)}
-  .paket ul li.tidak{color:var(--muted);opacity:.75}
-  .paket ul li.tidak::before{content:"–";color:var(--muted)}
+  .paket ul li.tidak{color:#55657e;text-decoration:line-through;text-decoration-thickness:1px}
+  .paket.unggulan ul li.tidak{color:#9fb0ca}
+  .paket ul li.tidak::before{content:"–";color:#55657e}
+  .paket.unggulan ul li.tidak::before{color:#9fb0ca}
   .paket .btn{margin-top:auto;justify-content:center}
   .paket.unggulan .btn-outline{border-color:#fff;color:#fff}
   .paket.unggulan .btn-outline:hover{background:#fff;color:var(--navy)}
@@ -757,12 +760,25 @@
   // Navigasi seluler: tombol hamburger membuka/menutup daftar tautan.
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', function () {
-    var buka = navLinks.classList.toggle('buka');
+  function aturNav(buka) {
+    navLinks.classList.toggle('buka', buka);
     navToggle.setAttribute('aria-expanded', buka ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', buka ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+  }
+  navToggle.addEventListener('click', function () {
+    aturNav(!navLinks.classList.contains('buka'));
   });
   navLinks.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') navLinks.classList.remove('buka');
+    if (e.target.tagName === 'A') aturNav(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && navLinks.classList.contains('buka')) {
+      aturNav(false);
+      navToggle.focus();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 680 && navLinks.classList.contains('buka')) aturNav(false);
   });
 
   // Stagger: jeda bertingkat (maks. 300 mdtk) untuk elemen .reveal dalam satu grup.
