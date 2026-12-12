@@ -285,21 +285,27 @@
   /* Loading screen: brand + progress, fade out maks ~1.2s.
      Tanpa JS: animasi CSS menyembunyikannya sendiri (forwards),
      jadi konten tidak pernah terblokir. */
-  .loader{position:fixed;inset:0;z-index:999;background:var(--espresso);color:var(--cream);display:grid;place-items:center;animation:loaderHide .45s var(--ease) 1.15s forwards}
-  .loader.done{opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+  .loader{position:fixed;inset:0;z-index:999;background:var(--espresso);color:var(--cream);display:grid;place-items:center;animation:loaderHide .6s var(--ease) 2.95s forwards}
+  .loader.done{opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
   .loader-inner{text-align:center;padding:24px;animation:loaderIn .5s var(--ease) both}
-  .loader-badge{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:var(--caramel-soft);color:var(--espresso);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:600;font-size:1.5rem;animation:loaderPulse 1s var(--ease) infinite alternate}
+  .loader-badge{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:var(--caramel-soft);color:var(--espresso);display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:600;font-size:1.5rem;animation:loaderPulse 1.6s var(--ease) infinite alternate}
   .loader-name{font-family:"Fraunces",serif;font-size:1.6rem;font-weight:600;letter-spacing:.01em}
   .loader-tag{opacity:.72;font-size:.9rem;margin-top:4px}
   .loader-bar{width:min(220px,60vw);height:4px;margin:22px auto 0;border-radius:99px;background:color-mix(in srgb,var(--cream) 18%,transparent);overflow:hidden}
-  .loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--caramel-soft);animation:loaderFill 1.05s var(--ease) forwards}
+  .loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--caramel-soft);animation:loaderFill 2.8s cubic-bezier(.45,0,.25,1) forwards}
   @keyframes loaderIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes loaderPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
-  @keyframes loaderFill{0%{width:0}55%{width:68%}100%{width:100%}}
+  @keyframes loaderFill{0%{width:0}35%{width:32%}70%{width:71%}100%{width:100%}}
+  @property --pct{syntax:'<integer>';initial-value:0;inherits:false}
+  .loader-pct{margin-top:14px;font-size:1.05rem;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.92;--pct:0;animation:loaderCount 2.8s cubic-bezier(.45,0,.25,1) forwards}
+  .loader-pct::after{counter-reset:pct var(--pct);content:counter(pct)"%"}
+  @keyframes loaderCount{0%{--pct:0}35%{--pct:32}70%{--pct:71}100%{--pct:100}}
+  .loader.js .loader-bar i,.loader.js .loader-pct{animation:none}
+  .loader.js .loader-pct::after{content:none}
   @keyframes loaderHide{to{opacity:0;visibility:hidden}}
   @media (prefers-reduced-motion:reduce){
     .loader{animation:loaderHide .01s linear .05s forwards}
-    .loader-inner,.loader-badge,.loader-bar i{animation:none}
+    .loader-inner,.loader-badge,.loader-bar i,.loader-pct{animation:none}
     .loader-bar i{width:100%}
   }
 </style>
@@ -311,20 +317,28 @@
     <div class="loader-name">Kopi Senja</div>
     <div class="loader-tag">Kedai kopi &amp; ruang santai</div>
     <div class="loader-bar" aria-hidden="true"><i></i></div>
+    <div class="loader-pct" id="loaderPct" aria-hidden="true"></div>
   </div>
 </div>
 <script>
 (function(){
   var l=document.getElementById('loader');if(!l)return;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var start=Date.now();
-  function done(){
-    var wait=reduce?0:Math.max(0,650-(Date.now()-start));
-    setTimeout(function(){l.classList.add('done');setTimeout(function(){l.remove()},450)},wait);
-  }
-  if(document.readyState==='complete')done();
-  else window.addEventListener('load',done);
-  setTimeout(done,1200);
+  if(reduce){l.remove();return;}
+  l.classList.add('js');
+  var bar=l.querySelector('.loader-bar i'),pct=document.getElementById('loaderPct');
+  var DUR=2800,start=null,done=false;
+  function finish(){if(done)return;done=true;
+    if(bar)bar.style.width='100%';if(pct)pct.textContent='100%';
+    setTimeout(function(){l.classList.add('done');setTimeout(function(){l.remove()},650)},180);}
+  function tick(ts){if(start===null)start=ts;
+    var t=Math.min(1,(ts-start)/DUR);
+    var p=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    if(bar)bar.style.width=(p*100).toFixed(1)+'%';
+    if(pct)pct.textContent=Math.round(p*100)+'%';
+    if(t<1)requestAnimationFrame(tick);else finish();}
+  requestAnimationFrame(tick);
+  setTimeout(finish,3600);
 })();
 </script>
 
