@@ -309,19 +309,19 @@
   /* Loading screen: brand + progress, fade out maks ~1.2s.
      Tanpa JS: animasi CSS menyembunyikannya sendiri (forwards),
      jadi konten tidak pernah terblokir. */
-  .loader{position:fixed;inset:0;z-index:999;background:var(--navy);color:#fff;display:grid;place-items:center;animation:loaderHide .6s var(--ease) 2.95s forwards}
+  .loader{position:fixed;inset:0;z-index:999;background:var(--navy);color:#fff;display:grid;place-items:center;animation:loaderHide .5s var(--ease) 2.15s forwards}
   .loader.done{opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
   .loader-inner{text-align:center;padding:24px;animation:loaderIn .5s var(--ease) both}
   .loader-badge{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:var(--accent-soft);color:var(--navy);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:600;font-size:1.5rem;animation:loaderPulse 1.6s var(--ease) infinite alternate}
   .loader-name{font-family:"Sora",sans-serif;font-size:1.6rem;font-weight:600;letter-spacing:.01em}
   .loader-tag{opacity:.72;font-size:.9rem;margin-top:4px}
   .loader-bar{width:min(220px,60vw);height:4px;margin:22px auto 0;border-radius:99px;background:color-mix(in srgb,#fff 18%,transparent);overflow:hidden}
-  .loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent-soft);animation:loaderFill 2.8s cubic-bezier(.45,0,.25,1) forwards}
+  .loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent-soft);animation:loaderFill 2s cubic-bezier(.45,0,.25,1) forwards}
   @keyframes loaderIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes loaderPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
   @keyframes loaderFill{0%{width:0}35%{width:32%}70%{width:71%}100%{width:100%}}
   @property --pct{syntax:'<integer>';initial-value:0;inherits:false}
-  .loader-pct{margin-top:14px;font-size:1.05rem;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.92;--pct:0;animation:loaderCount 2.8s cubic-bezier(.45,0,.25,1) forwards}
+  .loader-pct{margin-top:14px;font-size:1.05rem;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.92;--pct:0;animation:loaderCount 2s cubic-bezier(.45,0,.25,1) forwards}
   .loader-pct::after{counter-reset:pct var(--pct);content:counter(pct)"%"}
   @keyframes loaderCount{0%{--pct:0}35%{--pct:32}70%{--pct:71}100%{--pct:100}}
   .loader.js .loader-bar i,.loader.js .loader-pct{animation:none}
@@ -351,7 +351,7 @@
   if(reduce){l.remove();return;}
   l.classList.add('js');
   var bar=l.querySelector('.loader-bar i'),pct=document.getElementById('loaderPct');
-  var DUR=2800,start=null,done=false;
+  var DUR=2000,start=null,done=false;
   function finish(){if(done)return;done=true;
     if(bar)bar.style.width='100%';if(pct)pct.textContent='100%';
     setTimeout(function(){l.classList.add('done');setTimeout(function(){l.remove()},650)},180);}
@@ -362,7 +362,7 @@
     if(pct)pct.textContent=Math.round(p*100)+'%';
     if(t<1)requestAnimationFrame(tick);else finish();}
   requestAnimationFrame(tick);
-  setTimeout(finish,3600);
+  setTimeout(finish,2700);
 })();
 </script>
 
