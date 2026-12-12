@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- GANTI: judul tab browser dan deskripsi untuk mesin pencari -->
 <title>Nusa Studio — Jasa Pembuatan Website untuk UMKM</title>
-<meta name="description" content="Jasa pembuatan website company profile dan toko online untuk UMKM. Paket jelas, harga transparan, pengerjaan 7–14 hari. Konsultasi gratis via Telegram atau email.">
+<meta name="description" content="Jasa pembuatan website company profile dan toko online untuk UMKM. Paket jelas, harga transparan, pengerjaan 7–14 hari. Konsultasi gratis via Telegram atau Instagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -305,9 +305,52 @@
     #portofolio{padding:72px 0}
     .cta-box{padding:44px 24px}
   }
+
+  /* Loading screen: brand + progress, fade out maks ~1.2s.
+     Tanpa JS: animasi CSS menyembunyikannya sendiri (forwards),
+     jadi konten tidak pernah terblokir. */
+  .loader{position:fixed;inset:0;z-index:999;background:var(--navy);color:#fff;display:grid;place-items:center;animation:loaderHide .45s var(--ease) 1.15s forwards}
+  .loader.done{opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+  .loader-inner{text-align:center;padding:24px;animation:loaderIn .5s var(--ease) both}
+  .loader-badge{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:var(--accent-soft);color:var(--navy);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:600;font-size:1.5rem;animation:loaderPulse 1s var(--ease) infinite alternate}
+  .loader-name{font-family:"Sora",sans-serif;font-size:1.6rem;font-weight:600;letter-spacing:.01em}
+  .loader-tag{opacity:.72;font-size:.9rem;margin-top:4px}
+  .loader-bar{width:min(220px,60vw);height:4px;margin:22px auto 0;border-radius:99px;background:color-mix(in srgb,#fff 18%,transparent);overflow:hidden}
+  .loader-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent-soft);animation:loaderFill 1.05s var(--ease) forwards}
+  @keyframes loaderIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes loaderPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+  @keyframes loaderFill{0%{width:0}55%{width:68%}100%{width:100%}}
+  @keyframes loaderHide{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){
+    .loader{animation:loaderHide .01s linear .05s forwards}
+    .loader-inner,.loader-badge,.loader-bar i{animation:none}
+    .loader-bar i{width:100%}
+  }
 </style>
 </head>
 <body>
+<div class="loader" id="loader" role="status" aria-label="Memuat Nusa Studio">
+  <div class="loader-inner">
+    <div class="loader-badge" aria-hidden="true">NS</div>
+    <div class="loader-name">Nusa Studio</div>
+    <div class="loader-tag">Jasa pembuatan website untuk UMKM</div>
+    <div class="loader-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var l=document.getElementById('loader');if(!l)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var start=Date.now();
+  function done(){
+    var wait=reduce?0:Math.max(0,650-(Date.now()-start));
+    setTimeout(function(){l.classList.add('done');setTimeout(function(){l.remove()},450)},wait);
+  }
+  if(document.readyState==='complete')done();
+  else window.addEventListener('load',done);
+  setTimeout(done,1200);
+})();
+</script>
 
 <!-- ============================================================
      NAVIGASI
@@ -474,7 +517,7 @@
       <h2>Empat langkah, tanpa drama</h2>
     </div>
     <div class="proses-grid stagger">
-      <div class="proses-item reveal"><span class="nomor">01</span><h3>Konsultasi</h3><p>Ceritakan bisnis dan kebutuhan Anda lewat Telegram atau email. Kami balas dengan rekomendasi paket, bukan paksaan.</p></div>
+      <div class="proses-item reveal"><span class="nomor">01</span><h3>Konsultasi</h3><p>Ceritakan bisnis dan kebutuhan Anda lewat Telegram atau Instagram. Kami balas dengan rekomendasi paket, bukan paksaan.</p></div>
       <div class="proses-item reveal"><span class="nomor">02</span><h3>Kirim Materi</h3><p>Logo, foto, dan teks profil. Belum punya? Kami bantu susun dari wawancara singkat.</p></div>
       <div class="proses-item reveal"><span class="nomor">03</span><h3>Pengerjaan &amp; Revisi</h3><p>Anda menerima tautan pratinjau, memberi masukan, dan kami revisi sesuai jatah paket.</p></div>
       <div class="proses-item reveal"><span class="nomor">04</span><h3>Serah Terima</h3><p>Website tayang di domain Anda, lengkap dengan panduan pengelolaan dan masa garansi bug.</p></div>
@@ -684,7 +727,7 @@
       </details>
       <details class="faq-item reveal">
         <summary>Apa saja yang perlu saya siapkan?</summary>
-        <div class="isi">Cukup logo (bila ada), foto produk/usaha, dan keterangan singkat tentang bisnis Anda. Belum punya teks profil? Kami bantu susun dari wawancara singkat lewat Telegram atau email, tanpa biaya tambahan.</div>
+        <div class="isi">Cukup logo (bila ada), foto produk/usaha, dan keterangan singkat tentang bisnis Anda. Belum punya teks profil? Kami bantu susun dari wawancara singkat lewat Telegram atau Instagram, tanpa biaya tambahan.</div>
       </details>
       <details class="faq-item reveal">
         <summary>Apakah saya bisa mengedit website sendiri?</summary>
