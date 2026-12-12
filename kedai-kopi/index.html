@@ -297,7 +297,7 @@
   @keyframes loaderPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
   @keyframes loaderFill{0%{width:0}35%{width:32%}70%{width:71%}100%{width:100%}}
   @property --pct{syntax:'<integer>';initial-value:0;inherits:false}
-  .loader-pct{margin-top:14px;font-size:1.05rem;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.92;--pct:0;animation:loaderCount 2s cubic-bezier(.45,0,.25,1) forwards}
+  .loader-pct{margin-top:16px;font-size:1.9rem;line-height:1;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;min-height:1.9rem;--pct:0;animation:loaderCount 2s cubic-bezier(.45,0,.25,1) forwards}
   .loader-pct::after{counter-reset:pct var(--pct);content:counter(pct)"%"}
   @keyframes loaderCount{0%{--pct:0}35%{--pct:32}70%{--pct:71}100%{--pct:100}}
   .loader.js .loader-bar i,.loader.js .loader-pct{animation:none}
@@ -317,7 +317,7 @@
     <div class="loader-name">Kopi Senja</div>
     <div class="loader-tag">Kedai kopi &amp; ruang santai</div>
     <div class="loader-bar" aria-hidden="true"><i></i></div>
-    <div class="loader-pct" id="loaderPct" aria-hidden="true"></div>
+    <div class="loader-pct" id="loaderPct" aria-hidden="true">0%</div>
   </div>
 </div>
 <script>
